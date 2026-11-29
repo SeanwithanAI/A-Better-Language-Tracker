@@ -151,6 +151,8 @@
   .q .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
   .q .prompt{font-size:16px;font-weight:600;white-space:pre-line}
   .q .tests{font-size:12.5px;color:var(--ink-soft)}
+  .q .flagq{align-self:flex-start;font-weight:600;color:var(--ink-soft)}
+  .q .flagq.on{color:#b42318;border-color:#b42318}
   .choice{display:flex;align-items:flex-start;gap:8px;font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:var(--surface)}
   .choice input{margin-top:4px;accent-color:var(--accent)}
   .choice.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
@@ -220,7 +222,7 @@
 <body>
 <div id="nojs" style="max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:40px auto;padding:22px 24px;border:1px solid #E4E7EC;border-radius:16px;background:#fff;color:#101828;font:15px/1.6 system-ui,-apple-system,sans-serif">
   <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em">A Better Language Tracker</h1>
-  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-11-25 · by SeanwithanAI</p>
+  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-11-29 · by SeanwithanAI</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Language-Tracker/">seanwithanai.github.io/A-Better-Language-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -232,7 +234,7 @@
   <header>
     <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A Better Language Tracker logo"><defs><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6FD9"/><stop offset="1" stop-color="#2c4a8a"/></linearGradient><linearGradient id="lgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lbg)"/><rect width="64" height="64" rx="15" fill="url(#lgl)"/><path d="M12 14h24a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-7 6v-6h-5a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill="#fff"/><path d="M30 29h22a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-4v6l-7-6H30a5 5 0 0 1-5-5V34a5 5 0 0 1 5-5z" fill="#c8442b"/><text x="24" y="32" font-size="15" font-weight="800" text-anchor="middle" fill="#2c4a8a" font-family="system-ui,sans-serif">A</text><text x="41" y="46" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Hiragino Sans','Noto Sans JP',system-ui,sans-serif">あ</text><circle cx="52" cy="13" r="5" fill="#fff"/><path d="M49.6 13l1.7 1.7 3.2-3.4" stroke="#2f7d4f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="bname">A Better Language Tracker<small>Study Log &amp; Weekly Quizzes</small><small class="by">by SeanwithanAI</small></span>
-      <span class="ver" id="appVer">2026-11-25</span></div>
+      <span class="ver" id="appVer">2026-11-29</span></div>
     <div class="headright">
       <span class="syncwrap"><span class="sync" id="sync" role="status">Loading…</span>
       <button type="button" class="nudge" id="nudge" hidden></button></span>
@@ -335,7 +337,7 @@ async function downloadBundle(o){
 }
 
 /* ================================================================ app */
-const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-11-25', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-11-29', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Language-Tracker
 const KEY = 'langtracker-v1', THEME_KEY = 'langtracker-theme';
 const DAY = 864e5, BK_DAYS = 7;
@@ -427,7 +429,7 @@ function guessKind(n){ n = String(n || '');
 function blank(){
   return {v:1, langs:[], acts:DEFAULT_ACTS.map(([name, lang]) => ({id:uid(), name, lang, kind:guessKind(name)})), days:{},
     plan:{week:['', '', '', '', '', '', ''], dailyMin:15, weeklyGoal:300, quizDay:6, minimum:''},
-    words:{}, quiz:null, results:[], quizzes:[], studyPlans:[], journal:[], lastBackup:null, backupSnooze:null, anki:blankAnki()};
+    words:{}, quiz:null, results:[], quizzes:[], studyPlans:[], journal:[], flags:[], lastBackup:null, backupSnooze:null, anki:blankAnki()};
 }
 function blankAnki(){ return {url:'http://127.0.0.1:8765', auto:true, time:true, decks:[], last:null, err:null, trouble:[], dismiss:{}, weeks:{}, checkin:null, cards:{}, quizMiss:{}, quizHit:{}, quizLog:{}, filled:{}};
 }
@@ -457,6 +459,7 @@ function fix(o){
   s.anki.decks.forEach(d => { if(!d.code) d.code = nextCode(s.anki.decks); });
   s.quizzes = Array.isArray(s.quizzes) ? s.quizzes.filter(q => q && q.id && Array.isArray(q.questions)) : [];
   s.journal = Array.isArray(s.journal) ? s.journal.filter(e => e && e.id && typeof e.text === 'string') : [];
+  s.flags = Array.isArray(s.flags) ? s.flags.filter(f => f && f.id && typeof f.q === 'string') : [];
   s.studyPlans = Array.isArray(s.studyPlans) ? s.studyPlans.filter(p => p && p.id && Array.isArray(p.days)) : [];
   // keep the last quiz taken before quizzes were archived
   if(s.quiz && s.quiz.submitted && Array.isArray(s.quiz.questions) && !s.quizzes.some(q => q.id === s.quiz.id))
@@ -864,11 +867,23 @@ function mixSummary(){
 }
 // this week's request: built once and kept, so the quiz can be checked against the cards it was given
 function quizRequest(fresh){
-  const wk = weekId(today()), sig = S.langs.map(l => l.id + l.skills.map(x => x.k + x.n).join('')).join('|') + '|' + S.anki.decks.map(d => d.id).join('') + '|v2|j' + S.journal.filter(e => e.fb).length;
+  const wk = weekId(today()), sig = S.langs.map(l => l.id + l.skills.map(x => x.k + x.n).join('')).join('|') + '|' + S.anki.decks.map(d => d.id).join('') + '|v3|f' + S.flags.length + '|j' + S.journal.filter(e => e.fb).length;
   if(!fresh && S.quizReq && S.quizReq.wk === wk && S.quizReq.sig === sig) return S.quizReq;
   const ids = {}, prompt = aiPrompt(ids);
   S.quizReq = {wk, sig, at:Date.now(), prompt, ids}; save();
   return S.quizReq;
+}
+// rules that keep every sentence the AI writes natural; shared by the quiz, study plan and mistakes prompts
+function naturalRules(langIds){
+  const L = ['- Natural, everyday language only. Every sentence you write in the language (the question, the sentence the right answer completes, the example) must be something a native speaker would really say or write in that exact situation. If you aren’t sure a native speaker would say it, don’t use it.',
+    '- Don’t force a word into a sentence where people wouldn’t use it. If an item doesn’t fit a situation naturally, pick a situation where it does, or test a different item. For example, in Japanese a shopper asks これはいくらですか, not この値段はいくらですか: いくら already asks the price, so 値段 says it twice. 値段 fits sentences like 値段が高いですね.',
+    '- No doubled meanings, filler or textbook phrasing people don’t use. Signs, menus, announcements, texts and emails must read like real ones.',
+    '- Use the level of politeness a native speaker would use in that situation, but stay within the grammar they know: if they only know polite forms, pick situations where polite forms are natural.',
+    '- Exactly one choice is correct. Wrong choices must be clearly wrong in that sentence, not just a less common way to say the same thing, and the right answer must make a fully natural sentence.',
+    '- Before you reply, reread every sentence as a native speaker would. Rewrite or replace any that sounds stiff, translated, redundant or unlike everyday speech.'];
+  const fl = S.flags.filter(f => !langIds || !f.lang || langIds.includes(f.lang)).slice(-12);
+  if(fl.length){ L.push('- They flagged these past questions as unnatural. Don’t write anything like them:'); fl.forEach(f => L.push('  • ' + f.q.replace(/\n+/g, ' / ') + (f.a ? ' (answer: ' + f.a + ')' : ''))); }
+  return L;
 }
 function aiPrompt(ids){
   ids = ids || {};
@@ -935,6 +950,7 @@ function aiPrompt(ids){
     last ? '- Give skills marked “needs work” last week your clearest questions, with an explanation that teaches the point.' : '',
     hasJ ? '- Items from their journal are mistakes they made in their own writing: give each one a question (up to 3 per language) that tests the right form in a new sentence, with what they wrote as one of the wrong choices.' : '',
     '- Every question has exactly 4 choices and one correct answer. Wrong choices are plausible (ideally other listed items). Everything must be accurate and natural.',
+    ...naturalRules(m.map(x => x.l.id)),
     '- "explain" (1–2 sentences, in English) says why the answer is right and, where it helps, why the most tempting wrong choice isn’t.',
     '- "example" is one short, natural sentence in the language that uses the correct answer the same way, then “ = ” and its English meaning. For non-Latin scripts, add the reading in parentheses after the sentence. Use only listed or very basic items.',
     '- For non-Latin scripts, add the reading in parentheses after harder words, except when the question tests the script itself.',
@@ -1053,18 +1069,32 @@ function archiveQuiz(Q){
   S.quizzes = S.quizzes.filter(x => x.id !== Q.id);
   S.quizzes.push({id:Q.id, week:Q.week, source:Q.source, planId:Q.planId || null, planDate:Q.planDate || null, at:Date.now(), questions:Q.questions, picks:Object.assign({}, Q.picks || {}), result:Q.result});
 }
+// flag an AI-written question that doesn't sound natural; flagged ones are sent with the next requests as what to avoid
+const isFlagged = (qid, i) => S.flags.some(f => f.id === qid + '|' + i);
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-flag]'); if(!b) return;
+  const id = b.dataset.flag, k = id.lastIndexOf('|'), qid = id.slice(0, k), i = +id.slice(k + 1);
+  const Q = [S.quiz].concat(S.quizzes).find(x => x && x.id === qid), q = Q && Q.questions[i]; if(!q) return;
+  if(S.flags.some(f => f.id === id)) S.flags = S.flags.filter(f => f.id !== id);
+  else S.flags.push({id, at:Date.now(), lang:q.lang, q:q.q, a:q.choices[q.answer] || ''});
+  save(); const on = isFlagged(qid, i);
+  b.classList.toggle('on', on); b.textContent = on ? '🚩 Flagged as unnatural' : '🚩 Sounds unnatural?';
+  if(on) toast('Flagged. Your next quiz and study plan will ask the AI to avoid questions like this.');
+});
 function reviewHtml(Q){
   const p = Q.picks || {};
   return Q.questions.map((q, i) => `<div class="q"><div class="meta"><span>${esc(skillName(q))}</span><span>${i + 1} / ${Q.questions.length}</span></div><div class="prompt" dir="auto">${esc(q.q)}</div>
     ${q.choices.map((c, j) => `<div class="choice ${j === q.answer ? 'right' : p[i] === j ? 'wrong' : ''}"><span>${j === q.answer ? '✓' : p[i] === j ? '✗' : '•'}</span><span dir="auto">${esc(c)}</span></div>`).join('')}
     ${(q.its || []).length ? `<div class="tests" dir="auto">Tests: ${q.its.map(x => esc(x.t + (x.m ? ' = ' + x.m : ''))).join(' · ')}</div>` : ''}
+    ${Q.source === 'ai' || Q.source === 'plan' ? `<button class="btn sm flagq${isFlagged(Q.id, i) ? ' on' : ''}" data-flag="${esc(Q.id)}|${i}" title="Tell the AI not to write questions like this one">${isFlagged(Q.id, i) ? '🚩 Flagged as unnatural' : '🚩 Sounds unnatural?'}</button>` : ''}
     <div class="explain">${p[i] === q.answer ? 'Correct. ' : p[i] == null ? 'Not answered. ' : 'Answer: ' + esc(q.choices[q.answer]) + '. '}${esc(q.explain || '')}</div>${p[i] !== q.answer && q.example ? `<div class="example" dir="auto"><b>Example:</b> ${esc(q.example)}</div>` : ''}</div>`).join('');
 }
 const missCount = Q => Q.questions.filter((q, i) => (Q.picks || {})[i] !== q.answer).length;
 function mistakesPrompt(Q){
   const p = Q.picks || {}, L = ['I just took a language quiz and got these wrong. Be my tutor and help me actually learn them.', '',
     'For each one: explain in simple English why the right answer is right and why mine was wrong, give two more short example sentences with translations (with readings for non-Latin scripts), and if I mixed it up with something similar, how to tell them apart. Keep each one short.',
-    'Then quiz me on them one at a time, in different ways than before (another situation, the other direction, or against what I picked), and keep going until I get each one right.', ''];
+    'Then quiz me on them one at a time, in different ways than before (another situation, the other direction, or against what I picked), and keep going until I get each one right.',
+    'Use only natural, everyday sentences that a native speaker would really say. If one of my quiz questions (or its answer) isn’t how people really say it, tell me, and show what a native speaker would say instead.', ''];
   Q.questions.forEach((q, i) => { if(p[i] === q.answer) return;
     L.push('- ' + skillName(q).replace(/^\S+\s/, '') + ': ' + q.q.replace(/\n+/g, ' / '));
     L.push('  Choices: ' + q.choices.join(' | ') + '. I picked: ' + (p[i] == null ? '(skipped)' : q.choices[p[i]]) + '. Right answer: ' + q.choices[q.answer] + '.' + (q.explain ? ' Note: ' + q.explain : '')); });
@@ -1114,11 +1144,12 @@ function planPrompt(ids){
     '- "focus" names the day’s theme in a few words. "lesson" teaches it in plain English (2–4 sentences, with a mini example). "tip" is one memory trick for that day’s hardest item.',
     '- Each "drill" has 4–5 multiple-choice questions with exactly 4 choices and one correct answer, in new everyday situations rather than copies of flashcards. "uses" lists the item IDs each question tests, exactly as written in the brackets.',
     '- "explain" (1–2 sentences, in English) says why the answer is right and, where it helps, why the most tempting wrong choice isn’t. "example" is one short, natural sentence that uses the correct answer, then “ = ” and its English meaning; for non-Latin scripts, add the reading in parentheses.',
-    '- The last day is a mixed review of everything, so they’re ready for the next quiz. Everything must be accurate and natural.');
+    '- The last day is a mixed review of everything, so they’re ready for the next quiz. Everything must be accurate and natural.',
+    ...naturalRules([...new Set(items.map(it => it.lang))]));
   return L.join('\n');
 }
 function planRequest(fresh){
-  const sig = todayStr() + '|' + S.results.length + '|' + S.quizzes.length + '|' + S.anki.trouble.length + '|' + S.plan.quizDay + '|' + S.journal.filter(e => e.fb).length;
+  const sig = todayStr() + '|n1|' + S.flags.length + '|' + S.results.length + '|' + S.quizzes.length + '|' + S.anki.trouble.length + '|' + S.plan.quizDay + '|' + S.journal.filter(e => e.fb).length;
   if(!fresh && S.planReq && S.planReq.sig === sig) return S.planReq;
   const ids = {}, prompt = planPrompt(ids);
   S.planReq = {sig, at:Date.now(), prompt, ids, n:Object.keys(ids).length}; save();
