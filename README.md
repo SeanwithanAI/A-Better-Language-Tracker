@@ -81,7 +81,7 @@ A Better Language Tracker keeps your study log, goals, word lists and weekly qui
 ## Getting started
 
 1. Open `A-Better-Language-Tracker-<date>-<mk>.html` in any modern browser, or open it from **PageVault**.
-2. Pick the languages you're studying. Change counts, goals and the quiz mix in **Settings**. The **Anki** tab suggests good free decks to start with.
+2. Pick the languages you're studying. Change counts, goals and the quiz mix in **Settings**. The **Anki** tab suggests good free decks to start with. On a phone, the tabs are in the bar at the bottom of the screen: **Words**, **Anki**, **History** and **Settings** are under **More**.
 3. **Anki (optional):** in Anki on your computer, go to **Tools → Add-ons → Get Add-ons…**, enter `2055492159` and restart Anki. Then open the tracker on that computer, go to the **Anki** tab, tap **Connect to Anki**, and choose **Yes** in Anki's pop-up.
 4. Log your study on the **Log** tab, and take the **Weekly quiz** on your quiz day.
 5. **Journal (optional):** write an entry on the **Journal** tab, tap the button to send it to your AI chat (or **Copy request** to paste it into any AI chat), then paste the reply back to see your corrections.
