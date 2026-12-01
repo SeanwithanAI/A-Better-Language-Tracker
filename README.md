@@ -6,7 +6,7 @@
 
 **Study Log & Weekly Quizzes: track every language you're learning, sync with Anki, get quizzed on what you actually studied, and keep a journal with corrections**
 
-![Version](https://img.shields.io/badge/version-2026--11--24-2C4A8A)
+![Version](https://img.shields.io/badge/version-2026--11--30-2C4A8A)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-C8442B)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -138,6 +138,7 @@ Every release so far, newest first. Older releases are listed for reference; onl
 
 | Version | Notes |
 |---|---|
+| **2026-11-30** | **A fresher look.** The tabs have icons and sit in one row on a computer. On phones they move to a bar at the bottom, within thumb reach: Today, Log, Quiz and Journal, with Words, Anki, History and Settings under **More**. Today's plan reads as a timeline: each step gets its own row with its time, its length, and the parts of the session listed underneath. Softer cards, buttons and fields, panels that slide up on phones, and slightly larger, cleaner type, matching A Better Life Tracker. Nothing about how the app works or your data changes. |
 | **2026-11-29** | **Natural language in quizzes and drills.** The weekly quiz, study plan and "Go over my mistakes" requests now tell your AI chat to write only natural, everyday sentences: no forcing a word where people wouldn't use it, no doubled meanings, and signs, announcements and texts that read like real ones, with a final check before it replies. A new **🚩 Sounds unnatural?** button on every AI-written question lets you flag ones that still slip through; your next requests include them as examples to avoid. Requests already made this week are rebuilt with the new rules. |
 | **2026-11-25** | **Backup reminders on phones.** The 7-day backup reminder is now checked again whenever the app comes back on screen, and every hour while it stays open. A tracker added to a phone's Home Screen is usually resumed instead of reloaded, so before this the reminder could be missed for weeks. |
 | **2026-11-24** | **New Journal tab.** Write in any language you're learning, get corrections from your AI chat, and see what you got wrong underlined in red with the fixes in green, plus why, examples, a corrected and a more natural version, and words to add to your list. Every entry is logged. **Writing progress** shows mistakes per 100 characters or words over time and the rules you keep breaking, with practice for each. Those mistakes now feed into the weekly quiz, study plan and check-in. Journal minutes can count as study time (a new **Writing** activity type). Every journal request (corrections, going over an entry, practicing a mistake) can also be copied into any AI chat. |
