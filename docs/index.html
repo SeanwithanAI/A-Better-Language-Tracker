@@ -217,12 +217,107 @@
   .welcome .presets button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
   @media print{nav.tabs,.headright,.bkbanner{display:none}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ---- 2026-11-30 refresh: softer surfaces, an icon tab bar (at the bottom on phones) and today's plan as a timeline ---- */
+  :root{
+    --canvas:#edf1f7; --surface:#ffffff; --surface-2:#f3f6fb; --line:#d9dfea; --line-soft:#e7ecf4;
+    --shadow-sm:0 1px 2px rgba(20,32,64,.05); --shadow:0 1px 2px rgba(20,32,64,.04),0 10px 28px -14px rgba(20,32,64,.18);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue","IBM Plex Sans","Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+    --r-card:20px; --r-row:14px; --r-ctl:12px;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --canvas:#0b0f18; --surface:#141a26; --surface-2:#181f2d; --line:#263044; --line-soft:#1e2636; } }
+  :root[data-theme="dark"]{ --canvas:#0b0f18; --surface:#141a26; --surface-2:#181f2d; --line:#263044; --line-soft:#1e2636; }
+  html,body{font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:880px;padding-top:max(18px,env(safe-area-inset-top,0px))}
+  .brand{font-size:20px;letter-spacing:-.025em}
+  .brand .logo{width:40px;height:40px}
+  .seg{border:0;background:var(--surface);border-radius:var(--r-ctl);box-shadow:var(--shadow-sm)}
+  .seg button{border-radius:9px}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+  .cd{border:0;background:var(--surface);box-shadow:var(--shadow-sm);padding:5px 12px}
+  .stack{gap:16px}
+  .card{border:1px solid transparent;border-radius:var(--r-card);padding:18px 18px 16px;box-shadow:var(--shadow)}
+  .card h2{font-size:18px;font-weight:700;letter-spacing:-.02em}
+  .card h2.dayh{font-size:24px;letter-spacing:-.03em;margin-bottom:10px}
+  .bkbanner{border-radius:var(--r-row)}
+  /* tabs: one row with icons on wide screens */
+  nav.tabs{flex-wrap:nowrap;gap:2px;background:color-mix(in srgb,var(--canvas) 82%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);padding:10px 0;margin-bottom:12px}
+  nav.tabs button{display:inline-flex;align-items:center;gap:6px;flex:1 1 auto;justify-content:center;border:0;box-shadow:none;background:transparent;color:var(--ink-soft);border-radius:var(--r-ctl);padding:9px 8px;font-size:14px;white-space:nowrap;position:relative;transition:background .15s,color .15s}
+  nav.tabs button svg{width:19px;height:19px;flex:none}
+  nav.tabs button:hover{color:var(--ink);background:var(--line-soft)}
+  nav.tabs button[aria-selected="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow-sm)}
+  nav.tabs .ts,nav.tabs .more{display:none}
+  nav.tabs .badge{position:absolute;top:7px;right:7px;margin:0;width:8px;height:8px;min-width:0;box-shadow:0 0 0 2px var(--canvas)}
+  @media (max-width:860px) and (min-width:641px){ nav.tabs button svg{display:none} }
+  /* phones: five tabs in a bottom bar, the rest under More */
+  @media (max-width:640px){
+    .sheet{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+    nav.tabs{position:fixed;top:auto;left:0;right:0;bottom:0;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent);z-index:30}
+    nav.tabs button{flex:1 1 0;flex-direction:column;gap:2px;padding:6px 0 4px;font-size:10.5px;font-weight:600;border-radius:10px;min-width:0}
+    nav.tabs button.sec{display:none}
+    nav.tabs .more{display:inline-flex}
+    nav.tabs .ts{display:inline} nav.tabs button .ts + .tl,nav.tabs button .tl:has(+ .ts){display:none}
+    nav.tabs button svg{width:22px;height:22px}
+    nav.tabs button:hover{background:transparent}
+    nav.tabs button[aria-selected="true"]{background:transparent;box-shadow:none;color:var(--accent)}
+    nav.tabs button[aria-selected="true"] svg{background:var(--accent-soft);border-radius:999px;padding:2px 12px;width:46px;height:26px;box-sizing:border-box}
+    nav.tabs .badge{top:3px;right:calc(50% - 22px);box-shadow:0 0 0 2px var(--surface)}
+    .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  }
+  .moresheet{position:fixed;inset:0;z-index:29;background:rgba(8,12,22,.32);display:flex;align-items:flex-end;justify-content:center}
+  .moresheet[hidden]{display:none}
+  .morebox{width:100%;background:var(--surface);border-radius:24px 24px 0 0;padding:14px 12px calc(84px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr;gap:8px;box-shadow:0 -12px 40px rgba(0,0,0,.18)}
+  .morebox::before{content:"";grid-column:1/-1;justify-self:center;width:40px;height:5px;border-radius:5px;background:var(--line);margin:-4px 0 4px}
+  .morebox button{font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;padding:14px;border:0;border-radius:var(--r-row);background:var(--surface-2);color:var(--ink);cursor:pointer;text-align:left}
+  .morebox button svg{color:var(--ink-soft);flex:none}
+  .morebox button.on{background:var(--accent-soft);color:var(--accent)} .morebox button.on svg{color:var(--accent)}
+  @media (min-width:641px){ .moresheet{display:none!important} }
+  /* today's plan, one step per row */
+  .ptl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .pstep{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:var(--r-row);background:var(--surface-2);position:relative}
+  .pstep::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+  .pstep:first-child{background:color-mix(in srgb,var(--accent) 9%,var(--surface-2))}
+  .pstep:first-child::before{background:var(--shu)}
+  .pstep.notime{grid-template-columns:1fr} .pstep.notime .ptime{display:none}
+  .pstep.notime::before{background:var(--line)}
+  .ptime{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent);padding-top:1px;white-space:nowrap}
+  .pstep:first-child .ptime{color:var(--shu)}
+  .phead{font-weight:650;font-size:15.5px;letter-spacing:-.01em}
+  .pstep.notime .phead{font-weight:500;color:var(--ink-soft);font-size:14.5px}
+  .pdur{font-size:12px;font-weight:700;color:var(--ink-soft);background:var(--surface);border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .psubs{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:2px}
+  .psubs li::marker{color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+  @media (max-width:520px){ .pstep{grid-template-columns:1fr;gap:2px;padding:11px 12px 11px 16px} }
+  /* week circles, tiles, rows and controls */
+  .tile,.prow,.jfix,.jrow,.pday,.pastq,.q,.choice{border-color:transparent}
+  .tile{border:0;border-radius:var(--r-row);background:var(--surface-2)}
+  .tile .big{font-size:26px;letter-spacing:-.02em}
+  .dot{border-width:2px;width:36px;height:36px}
+  .jfix,.jrow,.pday,.pastq{border-radius:var(--r-row)}
+  .jmark,.jplain{border:0;border-radius:var(--r-row)}
+  .plan{border-left:0;border-radius:var(--r-row);padding:12px 14px;background:var(--accent-soft)}
+  input[type=text],input[type=number],input[type=time],input[type=date],input[type=search],input[type=url],input[type=password],select,textarea{border-radius:var(--r-ctl);border-color:var(--line-soft);padding:9px 11px}
+  input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn{border-radius:var(--r-ctl);border-color:transparent;background:var(--surface-2);padding:10px 16px;transition:background .15s,border-color .15s}
+  .btn:hover{border-color:transparent;background:var(--line-soft)}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .btn.pri:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}
+  .btn.sm{padding:7px 12px;border-radius:10px}
+  .iconbtn{border-radius:10px}
+  th,td{border-bottom-color:var(--line-soft)}
+  .askm{background:rgba(8,12,22,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .askbox{border:0;border-radius:24px;padding:20px}
+  @media (max-width:640px){ .askbox{border-radius:24px 24px 0 0} .askbox::before{content:"";display:block;width:40px;height:5px;border-radius:5px;background:var(--line);margin:-8px auto 2px;flex:none} }
+  .toast{border-radius:14px}
+  @media print{nav.tabs,.moresheet{display:none!important}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="nojs" style="max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:40px auto;padding:22px 24px;border:1px solid #E4E7EC;border-radius:16px;background:#fff;color:#101828;font:15px/1.6 system-ui,-apple-system,sans-serif">
   <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em">A Better Language Tracker</h1>
-  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-11-29 · by SeanwithanAI</p>
+  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-11-30 · by SeanwithanAI</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Language-Tracker/">seanwithanai.github.io/A-Better-Language-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -234,7 +329,7 @@
   <header>
     <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A Better Language Tracker logo"><defs><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6FD9"/><stop offset="1" stop-color="#2c4a8a"/></linearGradient><linearGradient id="lgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lbg)"/><rect width="64" height="64" rx="15" fill="url(#lgl)"/><path d="M12 14h24a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-7 6v-6h-5a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill="#fff"/><path d="M30 29h22a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-4v6l-7-6H30a5 5 0 0 1-5-5V34a5 5 0 0 1 5-5z" fill="#c8442b"/><text x="24" y="32" font-size="15" font-weight="800" text-anchor="middle" fill="#2c4a8a" font-family="system-ui,sans-serif">A</text><text x="41" y="46" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Hiragino Sans','Noto Sans JP',system-ui,sans-serif">あ</text><circle cx="52" cy="13" r="5" fill="#fff"/><path d="M49.6 13l1.7 1.7 3.2-3.4" stroke="#2f7d4f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="bname">A Better Language Tracker<small>Study Log &amp; Weekly Quizzes</small><small class="by">by SeanwithanAI</small></span>
-      <span class="ver" id="appVer">2026-11-29</span></div>
+      <span class="ver" id="appVer">2026-11-30</span></div>
     <div class="headright">
       <span class="syncwrap"><span class="sync" id="sync" role="status">Loading…</span>
       <button type="button" class="nudge" id="nudge" hidden></button></span>
@@ -252,14 +347,15 @@
   </div>
   <div class="chips" id="countdowns"></div>
   <nav class="tabs" role="tablist" aria-label="Sections">
-    <button role="tab" data-v="today" aria-selected="true">Today</button>
-    <button role="tab" data-v="log" aria-selected="false">Log</button>
-    <button role="tab" data-v="quiz" aria-selected="false">Weekly quiz</button>
-    <button role="tab" data-v="journal" aria-selected="false">Journal</button>
-    <button role="tab" data-v="words" aria-selected="false">Words</button>
-    <button role="tab" data-v="anki" aria-selected="false">Anki</button>
-    <button role="tab" data-v="history" aria-selected="false">History</button>
-    <button role="tab" data-v="settings" aria-selected="false">Settings</button>
+    <button role="tab" data-v="today" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="tl">Today</span></button>
+    <button role="tab" data-v="log" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11l3 3V19.5H5z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 7.5h4"/></svg><span class="tl">Log</span></button>
+    <button role="tab" data-v="quiz" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4 3.5v-3.5h-.5a2 2 0 0 1-2-2z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.2M12 14.2h.01"/></svg><span class="tl">Weekly quiz</span><span class="ts">Quiz</span></button>
+    <button role="tab" data-v="journal" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/></svg><span class="tl">Journal</span></button>
+    <button role="tab" data-v="words" class="sec" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5l4.5-13 4.5 13M5.6 14h5.8"/><path d="M15 9.5h5.5M17.8 9.5c-.3 3.4-1.4 5.8-3.3 7.5M16.2 13.2c1.1 1.7 2.4 2.9 4.3 3.8"/></svg><span class="tl">Words</span></button>
+    <button role="tab" data-v="anki" class="sec" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3.5" width="12" height="15" rx="2.5"/><path d="M5 6.5v12a2 2 0 0 0 2 2h9"/></svg><span class="tl">Anki</span></button>
+    <button role="tab" data-v="history" class="sec" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5V11M10 19.5V5M15 19.5v-6M20 19.5V8.5"/></svg><span class="tl">History</span></button>
+    <button type="button" class="more" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg><span class="tl">More</span></button>
+    <button role="tab" data-v="settings" class="sec" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/></svg><span class="tl">Settings</span></button>
   </nav>
   <section class="view stack" id="v-today"></section>
   <section class="view stack" id="v-log" hidden></section>
@@ -270,6 +366,7 @@
   <section class="view stack" id="v-history" hidden></section>
   <section class="view stack" id="v-settings" hidden></section>
 </div>
+<div class="moresheet" id="moreSheet" hidden><div class="morebox" role="menu" aria-label="More sections"><button type="button" role="menuitem" data-mv="words"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5l4.5-13 4.5 13M5.6 14h5.8"/><path d="M15 9.5h5.5M17.8 9.5c-.3 3.4-1.4 5.8-3.3 7.5M16.2 13.2c1.1 1.7 2.4 2.9 4.3 3.8"/></svg><span>Words</span></button><button type="button" role="menuitem" data-mv="anki"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3.5" width="12" height="15" rx="2.5"/><path d="M5 6.5v12a2 2 0 0 0 2 2h9"/></svg><span>Anki</span></button><button type="button" role="menuitem" data-mv="history"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5V11M10 19.5V5M15 19.5v-6M20 19.5V8.5"/></svg><span>History</span></button><button type="button" role="menuitem" data-mv="settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/></svg><span>Settings</span></button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="askm" id="askm" hidden><div class="askbox" id="askbox" role="alertdialog" aria-modal="true"></div></div>
 <script>
@@ -337,7 +434,7 @@ async function downloadBundle(o){
 }
 
 /* ================================================================ app */
-const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-11-29', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-11-30', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Language-Tracker
 const KEY = 'langtracker-v1', THEME_KEY = 'langtracker-theme';
 const DAY = 864e5, BK_DAYS = 7;
@@ -600,18 +697,42 @@ function go(v, keep){
   if(!S.langs.length && v !== 'settings') v = 'today';
   view = v;
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
-  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+  document.querySelectorAll('nav.tabs button[data-v]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+  $('moreBtn').setAttribute('aria-selected', String(['words', 'anki', 'history', 'settings'].includes(v)));
+  document.querySelectorAll('#moreSheet [data-mv]').forEach(b => b.classList.toggle('on', b.dataset.mv === v));
+  moreOpen(false);
   if(location.hash !== '#' + v){ try{ history.replaceState(null, '', '#' + v); }catch(e){} }
   render();
   if(!keep) window.scrollTo({top:0});
 }
-document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => go(b.dataset.v));
+document.querySelectorAll('nav.tabs button[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
+// phones show five tabs at the bottom; the rest open from More
+function moreOpen(on){ const sh = $('moreSheet'), b = $('moreBtn'); if(!sh) return; sh.hidden = !on; b.setAttribute('aria-expanded', String(on)); if(on){ const f = sh.querySelector('.on') || sh.querySelector('button'); f && f.focus(); } }
+$('moreBtn').onclick = () => moreOpen($('moreSheet').hidden);
+$('moreSheet').onclick = e => { const b = e.target.closest('[data-mv]'); if(b) go(b.dataset.mv); else if(e.target === $('moreSheet')) moreOpen(false); };
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('moreSheet').hidden) moreOpen(false); });
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if(v !== view) go(v); });
 
+// a weekly plan line ("6:15 PM Japanese: Anki (~30 min) + Genki (15 min) (55 min) · Drive in: podcast") as timeline steps
+function planLine(plan){
+  const parts = String(plan).split(/\s+·\s+|\n+/).map(x => x.trim()).filter(Boolean);
+  const rows = parts.map(p => {
+    let m = p.match(/^(\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?)\s+(.+)$/i), time = '', rest = p;
+    if(m && /[:apm]/i.test(m[1])){ time = m[1].replace(/\s+/g, ' ').toUpperCase(); rest = m[2]; }
+    let dur = ''; const d = rest.match(/\s*\((\d+\s*(?:–\d+\s*)?min)\)\s*$/i);
+    if(d){ dur = d[1]; rest = rest.slice(0, d.index); }
+    let head = rest, subs = [];
+    const c = rest.match(/^([^:]{2,40}):\s+(.+)$/);
+    if(c && / \+ /.test(c[2])){ head = c[1]; subs = c[2].split(/\s+\+\s+/); }
+    else if(/ \+ /.test(rest)){ const q = rest.split(/\s+\+\s+/); head = q.shift(); subs = q; }
+    return `<li class="pstep${time ? '' : ' notime'}"><span class="ptime">${esc(time)}</span><div class="pbody"><div class="phead" dir="auto">${esc(head)}${dur ? ` <span class="pdur">${esc(dur)}</span>` : ''}</div>${subs.length ? `<ul class="psubs">${subs.map(x => `<li dir="auto">${esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join('')}</ul>` : ''}</div></li>`;
+  });
+  return `<ol class="ptl">${rows.join('')}</ol>`;
+}
 function render(){
   renderCountdowns();
-  const qb = document.querySelector('nav.tabs [data-v="quiz"]');
-  qb.innerHTML = 'Weekly quiz' + (quizDue() ? '<span class="badge" title="This week’s quiz isn’t done yet"></span>' : '');
+  const qb = document.querySelector('nav.tabs [data-v="quiz"]'), due = quizDue(), bd = qb.querySelector('.badge');
+  if(due && !bd) qb.insertAdjacentHTML('beforeend', '<span class="badge" title="This week’s quiz isn’t done yet"></span>'); else if(!due && bd) bd.remove();
   ({today:vToday, log:vLog, quiz:vQuiz, journal:vJournal, words:vWords, anki:vAnki, history:vHistory, settings:vSettings})[view]();
   backupNudge();
 }
@@ -683,8 +804,8 @@ function vToday(){
   const prev = S.results.length > 1 ? S.results[S.results.length - 2] : null;
   el.innerHTML = `
     <div class="card">
-      <h2>${t.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'})}</h2>
-      ${plan ? `<div class="plan">${esc(plan)}</div>` : `<p class="hint" style="margin:0">No plan for ${DOW[wd]}s yet. Add a weekly plan in <button class="linkish" data-go="settings">Settings</button>.</p>`}
+      <h2 class="dayh">${t.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'})}</h2>
+      ${plan ? planLine(plan) : `<p class="hint" style="margin:0">No plan for ${DOW[wd]}s yet. Add a weekly plan in <button class="linkish" data-go="settings">Settings</button>.</p>`}
       ${S.plan.minimum ? `<p class="note" style="margin:8px 0 0"><b>Low-energy day?</b> ${esc(S.plan.minimum)}</p>` : ''}
       <div class="row" style="margin-top:12px"><button class="btn pri" data-logday="${todayStr()}">${tMin || (todayRec && studied(todayRec)) ? 'Edit today’s log' : 'Log today'}</button>
       ${tMin ? `<span class="saved">✓ ${fmtMin(tMin)} today${dmin && tMin < dmin ? ' (your daily minimum is ' + dmin + ')' : ''}</span>` : ''}</div>
@@ -1451,8 +1572,8 @@ function jEditorHtml(e){
     <div class="grid2" style="align-items:end">
       <label class="f">Language<select id="jLang">${langs.map(x => `<option value="${x.id}" ${x.id === l.id ? 'selected' : ''}>${esc(x.flag)} ${esc(x.name)}</option>`).join('')}</select></label>
       <label class="f">Date<input type="date" id="jDate" value="${esc(d.date || todayStr())}" max="${todayStr()}"></label>
-      <label class="f">Title <span class="note">(optional)</span><input type="text" id="jTitle" maxlength="80" value="${esc(d.title || '')}" dir="auto"></label>
-      <label class="f">Minutes spent <span class="note">(optional)</span><input type="number" id="jMins" min="0" max="600" inputmode="numeric" placeholder="adds to your study time" value="${esc(d.mins || '')}"></label>
+      <label class="f"><span>Title <span class="note">(optional)</span></span><input type="text" id="jTitle" maxlength="80" value="${esc(d.title || '')}" dir="auto"></label>
+      <label class="f"><span>Minutes spent <span class="note">(optional)</span></span><input type="number" id="jMins" min="0" max="600" inputmode="numeric" placeholder="adds to your study time" value="${esc(d.mins || '')}"></label>
     </div>
     <label class="f" style="margin-top:10px">Your entry<textarea id="jText" rows="9" dir="auto" lang="${esc(l.code || '')}" placeholder="${l.code === 'ja' ? '今日は…' : l.code === 'tl' ? 'Ngayong araw…' : 'Today I…'}">${esc(d.text || '')}</textarea></label>
     <div class="row" style="justify-content:space-between;margin-top:4px"><button class="linkish small" id="jIdea" type="button">💡 Need an idea?</button><span class="small muted" id="jCount"></span></div>
@@ -1582,9 +1703,9 @@ function vWords(){
       <div class="langtabs">${S.langs.map(x => `<button type="button" data-wl="${x.id}" aria-pressed="${x.id === l.id}">${esc(x.flag)} ${esc(x.name)} <span class="muted">${wordsOf(x.id).length}</span></button>`).join('')}</div>
       <div class="grid2">
         <label class="f">${esc(l.name)} word or phrase<input type="text" id="wT" dir="auto" value="${ew ? esc(ew.t) : ''}" maxlength="120" placeholder="${l.code === 'tl' ? 'Salamat po' : l.code === 'ja' ? '食べる' : 'word or phrase'}"></label>
-        <label class="f">Reading <span class="note">(optional)</span><input type="text" id="wR" value="${ew ? esc(ew.r || '') : ''}" maxlength="120" placeholder="${l.code === 'ja' ? 'たべる' : 'pronunciation or romanization'}"></label>
+        <label class="f"><span>Reading <span class="note">(optional)</span></span><input type="text" id="wR" value="${ew ? esc(ew.r || '') : ''}" maxlength="120" placeholder="${l.code === 'ja' ? 'たべる' : 'pronunciation or romanization'}"></label>
         <label class="f">Meaning<input type="text" id="wM" value="${ew ? esc(ew.m) : ''}" maxlength="160" placeholder="${l.code === 'tl' ? 'Thank you (polite)' : 'to eat'}"></label>
-        <label class="f">Note <span class="note">(optional)</span><input type="text" id="wN" value="${ew ? esc(ew.n || '') : ''}" maxlength="160" placeholder="who taught you, when to use it…"></label>
+        <label class="f"><span>Note <span class="note">(optional)</span></span><input type="text" id="wN" value="${ew ? esc(ew.n || '') : ''}" maxlength="160" placeholder="who taught you, when to use it…"></label>
       </div>
       <div class="row" style="margin-top:10px"><button class="btn pri" id="wAdd">${ew ? 'Save changes' : 'Add'}</button>${ew ? '<button class="btn" id="wCancel">Cancel</button>' : ''}<span class="saved" id="wMsg"></span></div>
       <details style="margin-top:10px"><summary class="small" style="cursor:pointer;font-weight:700;color:var(--accent)">Add many at once</summary>
@@ -1767,7 +1888,7 @@ function langEditor(l){
       <label class="f">Color<input type="color" data-lf="color" value="${esc(l.color)}"></label>
     </div>
     <label class="f">Where you’re at <span class="note">(sent with your quiz request)</span><textarea rows="2" data-lf="notes" maxlength="600">${esc(l.notes || '')}</textarea></label>
-    <div class="grid2"><label class="f">Goal or trip <span class="note">(optional, shows a countdown)</span><input type="text" data-lf="goalLabel" value="${esc(g.label || '')}" maxlength="60" placeholder="e.g. Trip to Japan"></label>
+    <div class="grid2"><label class="f"><span>Goal or trip <span class="note">(optional, shows a countdown)</span></span><input type="text" data-lf="goalLabel" value="${esc(g.label || '')}" maxlength="60" placeholder="e.g. Trip to Japan"></label>
       <label class="f">Goal date<input type="date" data-lf="goalDate" value="${esc(g.date || '')}"></label></div>
     <hr class="sep"><b class="small">Counts</b>
     ${l.counters.map(c => `<div class="ctr" data-cid="${c.id}">
