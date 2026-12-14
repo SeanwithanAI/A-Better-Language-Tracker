@@ -65,6 +65,7 @@
   .spl{display:flex;flex-wrap:wrap;gap:3px;font-size:11px;line-height:1.2}
   .spl span{background:color-mix(in srgb,var(--accent) 14%,transparent);padding:4px 7px;border-radius:7px;min-width:64px;white-space:nowrap}
   .spl span b{display:block}
+  .revd{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px} .rvr{padding:8px 0;border-top:1px solid var(--line)} .rvc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px} .rvc>div{padding:6px 8px;border-radius:8px;background:var(--surface)} .rvc p{margin:2px 0 0;font-size:12.5px} .rvc .chg{background:color-mix(in srgb,var(--good) 14%,transparent)} @media (max-width:560px){.rvc{grid-template-columns:1fr}}
   details.gdl{margin-top:8px} details.gdl summary{cursor:pointer;font-weight:600;font-size:13.5px}
   .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;box-shadow:var(--shadow-sm)}
   .seg button{font:inherit;font-size:12.5px;font-weight:600;border:0;background:transparent;color:var(--ink-soft);padding:5px 12px;border-radius:7px;cursor:pointer}
@@ -327,7 +328,7 @@
 <body>
 <div id="nojs" style="max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:40px auto;padding:22px 24px;border:1px solid #E4E7EC;border-radius:16px;background:#fff;color:#101828;font:15px/1.6 system-ui,-apple-system,sans-serif">
   <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em">A Better Language Tracker</h1>
-  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-12-14 · by SeanwithanAI</p>
+  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-12-14 mk1 · by SeanwithanAI</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Language-Tracker/">seanwithanai.github.io/A-Better-Language-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -339,7 +340,7 @@
   <header>
     <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A Better Language Tracker logo"><defs><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6FD9"/><stop offset="1" stop-color="#2c4a8a"/></linearGradient><linearGradient id="lgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lbg)"/><rect width="64" height="64" rx="15" fill="url(#lgl)"/><path d="M12 14h24a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-7 6v-6h-5a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill="#fff"/><path d="M30 29h22a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-4v6l-7-6H30a5 5 0 0 1-5-5V34a5 5 0 0 1 5-5z" fill="#c8442b"/><text x="24" y="32" font-size="15" font-weight="800" text-anchor="middle" fill="#2c4a8a" font-family="system-ui,sans-serif">A</text><text x="41" y="46" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Hiragino Sans','Noto Sans JP',system-ui,sans-serif">あ</text><circle cx="52" cy="13" r="5" fill="#fff"/><path d="M49.6 13l1.7 1.7 3.2-3.4" stroke="#2f7d4f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="bname">A Better Language Tracker<small>Study Log &amp; Weekly Quizzes</small><small class="by">by SeanwithanAI</small></span>
-      <span class="ver" id="appVer">2026-12-14</span></div>
+      <span class="ver" id="appVer">2026-12-14 mk1</span></div>
     <div class="headright">
       <span class="syncwrap"><span class="sync" id="sync" role="status">Loading…</span>
       <button type="button" class="nudge" id="nudge" hidden></button></span>
@@ -444,7 +445,7 @@ async function downloadBundle(o){
 }
 
 /* ================================================================ app */
-const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-12-14', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-12-14 mk1', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Language-Tracker
 const KEY = 'langtracker-v1', THEME_KEY = 'langtracker-theme';
 const DAY = 864e5, BK_DAYS = 7;
@@ -612,30 +613,127 @@ const MODES = {
     how:'Protect what you know at the lowest cost: reviews only, with a hard cap, plus anything in the language you’d watch or listen to anyway. Then come back through “Getting back in”.'}
 };
 const MODE_ORDER = ['reentry', 'normal', 'early', 'maint'];
-// a starting plan for a mode, built from your languages (you can rewrite every line)
+// your available time, used for the suggested plans and sent with "Revise with AI"
+const PREF0 = {wd:35, we:60, wdTime:'7:00 PM', weTime:'10:00 AM', time2:'12:15 PM', off:4};
+const prefs = () => Object.assign({}, PREF0, S.plan.prefs || {});
+const r5 = n => Math.max(5, Math.round(n / 5) * 5);
+const CATN = (l, i) => [
+  'flashcards', 'next lesson', l && l.code === 'ja' ? 'kanji' : l && l.code === 'zh' ? 'characters' : 'script practice', 'graded reading',
+  'listening: shadow audio you’ve studied', 'speaking: tutor, exchange or self-talk', 'journal entry'][i];
+// which parts of the week each mode keeps (indexes into the split)
+const MODE_CATS = {normal:[0, 1, 2, 3, 4, 5, 6], reentry:[0, 3, 4], early:[0, 3, 4], maint:[0]};
+const MODE_SCALE = {normal:1, reentry:0.5, early:0.4, maint:0.25};
+// a starting plan for a mode, built from each language's time split, focus and your available time (you can rewrite every line)
 function suggestMode(k){
-  const L = S.langs[0], N = L ? L.name : 'Study', g = guideOf(L), L2 = S.langs[1], N2 = L2 && L2.name, g2 = guideOf(L2);
-  const t2 = L2 ? ' · 12:15 PM ' + N2 + ': ' : '';
-  const W = {
-    normal:[`7:00 PM ${N}: flashcards (15 min) + next lesson (20 min) (35 min)${t2 ? t2 + 'phrase or audio (10 min)' : ''}`,
-      `7:00 PM ${N}: flashcards (15 min) + reading (20 min) (35 min)${t2 ? t2 + 'phrase or audio (10 min)' : ''}`,
-      `7:00 PM ${N}: flashcards (15 min) + shadow audio you’ve already studied (15 min) (30 min)${t2 ? t2 + 'phrase or audio (10 min)' : ''}`,
-      `7:00 PM ${N}: flashcards (15 min) + next lesson (20 min) (35 min)`,
-      `7:00 PM ${N}: flashcards (15 min) + something fun: a show, music or YouTube (20 min) (35 min)${t2 ? t2 + 'phrase or audio (10 min)' : ''}`,
-      `10:00 AM ${N}: flashcards (15 min) + speaking: tutor, exchange or talking to yourself (30 min) + reading (20 min) (65 min)`,
-      `10:00 AM ${N}: flashcards (10 min) + weekly check-in and quiz (20 min) + journal (15 min) (45 min)${L2 ? ' · ' + N2 + ': a chat with a speaker (10 min)' : ''}`],
-    reentry:[`7:00 PM ${N}: flashcard reviews only (15 min) + reading (15 min) (30 min)`, `7:00 PM ${N}: reviews only (15 min)`,
-      `7:00 PM ${N}: reviews (15 min) + shadow audio you know (10 min) (25 min)`, `7:00 PM ${N}: reviews only (15 min)`, `Rest day, or reviews if you feel like it`,
-      `10:00 AM ${N}: reviews (15 min) + reading or a show you enjoy (20 min) (35 min)`, `10:00 AM ${N}: reviews (10 min) + weekly check-in (10 min) (20 min)${L2 ? ' · ' + N2 + ': ' + g2.min : ''}`],
-    early:[`7:00 PM ${N}: reviews, capped (15 min) + something fun (15 min) (30 min)`, `7:00 PM ${N}: reviews (15 min)`, `7:00 PM ${N}: reviews (15 min) + something fun (15 min) (30 min)`,
-      `7:00 PM ${N}: reviews (15 min)`, `Night off`, `10:00 AM ${N}: reviews (10 min) + a show, music or easy reading (30 min) (40 min)`, `10:00 AM ${N}: reviews (10 min) + weekly check-in (5 min) (15 min)`],
-    maint:[`${N}: reviews only (10 min)`, `${N}: reviews only (10 min)`, `${N}: reviews only (10 min)`, `${N}: reviews only (10 min)`, `${N}: reviews only (10 min)`, `Off`, `${N}: reviews (10 min) + weekly check-in (5 min) (15 min)`]
-  }[k];
-  const goal = {normal:300, reentry:150, early:130, maint:60}[k];
-  const cards = {normal:`New cards: ${g.nw} a day${g.sc ? ', ' + g.sc : ''}. Cap reviews at about ${g.mx} a day. FSRS on, 90% retention.`,
+  const pf = prefs(), langs = S.langs.length ? S.langs : [null], sc = MODE_SCALE[k], qd = S.plan.quizDay;
+  const share = langs.length === 1 ? [1] : langs.map((l, i) => i === 0 ? 0.75 : 0.25 / (langs.length - 1));
+  const off = new Set((k === 'maint' ? [pf.off, 5] : [pf.off]).filter(d => d >= 0));
+  const days = [0, 1, 2, 3, 4, 5, 6].map(d => off.has(d) ? [] : []);
+  langs.forEach((l, li) => {
+    const N = l ? l.name : 'Study', sp = splitOf(l), cats = MODE_CATS[k].filter(i => sp[i] > 0 || i === 0);
+    const tot = cats.reduce((t, i) => t + sp[i], 0) || 1;
+    const bud = [0, 1, 2, 3, 4, 5, 6].map(d => off.has(d) ? 0 : (d >= 5 ? pf.we : pf.wd) * sc * share[li]);
+    const week = bud.reduce((t, b) => t + b, 0), on = bud.filter(b => b > 0).length || 1;
+    const fc = k === 'maint' ? (li === 0 ? 10 : 5) : Math.max(li === 0 ? 10 : 5, r5(week * sp[0] / tot / on));
+    const cap = bud.map(b => b ? Math.max(0, b - fc) : 0), plan = bud.map(b => b ? [[k === 'normal' ? 'flashcards' : 'flashcard reviews only', fc]] : []);
+    const blocks = [];
+    cats.filter(i => i !== 0).forEach(i => { const m = week * sp[i] / tot; if(m < 8) return; const n = Math.max(1, Math.round(m / 20)), sz = r5(m / n); for(let j = 0; j < n; j++) blocks.push([i, sz]); });
+    blocks.sort((a, b) => b[1] - a[1]).forEach(([i, sz]) => {
+      let best = -1;
+      for(let d = 0; d < 7; d++){ if(!bud[d] || plan[d].some(p => p[2] === i)) continue; if(i === 6 && d < 5 && cap[5] + cap[6] >= sz) continue; if(best < 0 || cap[d] > cap[best]) best = d; }
+      if(best < 0) return;
+      const label = k === 'normal' ? CATN(l, i) : i === 3 ? 'easy reading you enjoy' : 'a show, music or podcast you enjoy';
+      plan[best].push([label, sz, i]); cap[best] -= sz;
+    });
+    plan.forEach((p, d) => {
+      if(li === 0 && d === qd && p.length) p.push([k === 'normal' || k === 'reentry' ? 'weekly check-in and quiz' : 'weekly check-in', k === 'normal' ? 20 : k === 'reentry' ? 15 : 5]);
+      if(!p.length) return;
+      const t = p.reduce((s, x) => s + x[1], 0), time = li === 0 ? (d >= 5 ? pf.weTime : pf.wdTime) : pf.time2;
+      days[d].push(time + ' ' + N + ': ' + p.map(x => x[0] + ' (' + x[1] + ' min)').join(' + ') + (p.length > 1 ? ' (' + t + ' min)' : ''));
+    });
+  });
+  let goal = 0;
+  const W = days.map(p => { p.forEach(x => { const m = x.match(/\((\d+) min\)$/); goal += m ? +m[1] : 0; }); return p.length ? p.join(' · ') : (k === 'maint' ? 'Off' : 'Rest day'); });
+  const g = guideOf(S.langs[0]);
+  const cards = {normal:S.langs.map(l => l.name + ': ' + guideOf(l).nw + ' new a day' + (guideOf(l).sc ? ', ' + guideOf(l).sc : '') + ', reviews under about ' + guideOf(l).mx).join('. ') + '. FSRS on, 90% retention.',
     reentry:'Week 1: 0 new cards until the backlog is gone; cap reviews so they fit in 15–20 min. Week 2: about half your normal new cards.',
-    early:'0–3 new cards a day; pause the hardest deck. ' + g.early + '.', maint:'No new cards. ' + g.maint + '.'}[k];
-  return {week:W, minimum:k === 'maint' ? 'Open your flashcards and do 20 cards, or 10 min of audio in the language.' : g.min, dailyMin:k === 'maint' ? 5 : 10, weeklyGoal:goal, cards};
+    early:'0–3 new cards a day; pause the hardest deck. ' + S.langs.map(l => l.name + ': ' + guideOf(l).early).join('. ') + '.',
+    maint:'No new cards. ' + S.langs.map(l => l.name + ': ' + guideOf(l).maint).join('. ') + '.'}[k];
+  return {week:W, minimum:k === 'maint' ? 'Open your flashcards and do 20 cards, or 10 min of audio in the language.' : g.min, dailyMin:k === 'maint' ? 5 : 10, weeklyGoal:Math.round(goal / 5) * 5, cards};
+}
+
+/* ---- revise a mode's plan with your AI chat: it gets your numbers and guide, you paste the reply back and choose whether to use it ---- */
+let revAsk = '', revDraft = null, revErr = '';
+function revisePrompt(){
+  const P = S.plan, M = MODES[P.mode], pf = prefs(), mon = mondayOf(today());
+  const L = ['Act as my language-study coach. Revise my weekly study plan for the mode I’m in, so I keep making progress without burning out.',
+    'Reply with only JSON, in one code block, in this shape:',
+    '{"week":["Monday plan","Tuesday plan","Wednesday plan","Thursday plan","Friday plan","Saturday plan","Sunday plan"],"weeklyGoal":300,"dailyMin":10,"minimum":"a 10-minute low-energy day","cards":"flashcard settings for this mode","why":"2–4 sentences on what you changed and why"}',
+    'Write each day like this: "7:00 PM Japanese: flashcards (15 min) + graded reading (20 min) (35 min)". Use 12-hour times. Put the minutes for each part in brackets, and the total for a session with several parts at the end. Separate sessions on the same day with " · ". A day off is just "Rest day".',
+    'Rules: keep sessions short and spaced; new flashcards at about a tenth of daily reviews; stay within my available time; follow the mode below; put most time where each language’s focus says; keep the weekly quiz/check-in on my quiz day. weeklyGoal is the total minutes of the week you write.', '',
+    'Mode: ' + M.n + ' (week ' + modeWeeks() + '). ' + M.how,
+    'Available time: about ' + pf.wd + ' min on weekdays (usually ' + pf.wdTime + ') and ' + pf.we + ' min on weekend days (usually ' + pf.weTime + ')' + (S.langs.length > 1 ? '; other languages fit best around ' + pf.time2 : '') + (pf.off >= 0 ? '; ' + DOW[pf.off] + ' is my preferred rest day' : '') + '. Quiz day: ' + DOW[P.quizDay] + '.',
+    'Current plan for this mode: ' + P.week.map((p, i) => DOW[i].slice(0, 3) + ': ' + (p || '(empty)')).join(' | '),
+    'Current weekly goal ' + num(P.weeklyGoal) + ' min, daily minimum ' + num(P.dailyMin) + ' min. Low-energy day: ' + (P.minimum || '(none)').replace(/\.$/, '') + '. Flashcards: ' + (P.cards || '(none)')];
+  const wks = [1, 2, 3, 4].map(i => { const m = addDays(mon, -7 * i), w = weekMinutes(m); return short(m) + ': ' + w.t + ' min over ' + w.n + ' days'; });
+  L.push('What I actually did (weeks starting): ' + wks.join('; ') + '.');
+  const C = P.checks.slice(-4);
+  if(C.length) L.push('Burnout check-ins (1 = not at all, 5 = very much; drained / felt pointless / not improving): ' + C.map(c => c.week + ' ' + c.ex + '/' + c.cy + '/' + c.ef).join('; ') + '.');
+  S.langs.forEach(l => {
+    const g = guideOf(l), sp = splitOf(l);
+    L.push('', l.name + ' (focus: ' + FOCI[l.focus || 'bal'] + (l.goal && l.goal.label ? '; goal: ' + l.goal.label + (l.goal.date ? ' on ' + l.goal.date : '') : '') + '):');
+    if(l.notes) L.push('- Where I’m at: ' + l.notes);
+    L.push('- Suggested week split: ' + sp.map((v, i) => v ? SPLIT[i] + ' ' + v + '%' : '').filter(Boolean).join(', '));
+    L.push('- New cards: ' + g.nw + (g.sc ? ', ' + g.sc : '') + '; reviews under about ' + g.mx + ' a day. Burnout trap: ' + g.trap + '. When running low: ' + g.early + '. When burned out: ' + g.maint + '. Minimum day: ' + g.min + '.');
+    if(l.focus === 'conv' || l.focus === 'both') L.push('- Conversation focus: ' + g.conv);
+    if(l.focus === 'read' || l.focus === 'both') L.push('- Reading focus: ' + g.read);
+    L.push('- Free resources: ' + g.res);
+  });
+  if(revAsk.trim()) L.push('', 'What I want changed: ' + revAsk.trim());
+  return L.join('\n');
+}
+function readRevision(text){
+  const o = jsonIn(text, 'plan');
+  if(!Array.isArray(o.week) || o.week.length !== 7 || o.week.some(x => typeof x !== 'string')) throw new Error('The reply needs exactly 7 days in "week". Ask the AI to send the JSON again.');
+  const nn = (v, d, mx) => { const n = Math.round(num(v)); return n >= 0 && n <= mx ? n : d; };
+  return {week:o.week.map(x => x.trim().slice(0, 300)), weeklyGoal:nn(o.weeklyGoal, num(S.plan.weeklyGoal), 6000), dailyMin:nn(o.dailyMin, num(S.plan.dailyMin), 600),
+    minimum:typeof o.minimum === 'string' ? o.minimum.slice(0, 160) : S.plan.minimum, cards:typeof o.cards === 'string' ? o.cards.slice(0, 400) : S.plan.cards, why:typeof o.why === 'string' ? o.why.slice(0, 600) : ''};
+}
+function reviseHtml(){
+  const P = S.plan, pf = prefs();
+  return `<hr class="sep"><b class="small">Your available time</b> <span class="note">(used for suggested plans and sent to ${esc(AIN())})</span>
+    <div class="grid2" style="margin-top:6px">
+      <label class="f">Weekday minutes<input type="number" data-pf="wd" min="0" max="300" step="5" value="${pf.wd}"></label>
+      <label class="f">Weekend-day minutes<input type="number" data-pf="we" min="0" max="400" step="5" value="${pf.we}"></label>
+      <label class="f">Weekday time<input type="text" data-pf="wdTime" maxlength="10" value="${esc(pf.wdTime)}"></label>
+      <label class="f">Weekend time<input type="text" data-pf="weTime" maxlength="10" value="${esc(pf.weTime)}"></label>
+      ${S.langs.length > 1 ? `<label class="f">Other languages at<input type="text" data-pf="time2" maxlength="10" value="${esc(pf.time2)}"></label>` : ''}
+      <label class="f">Rest day<select data-pf="off"><option value="-1">None</option>${DOW.map((d, i) => `<option value="${i}" ${pf.off === i ? 'selected' : ''}>${d}</option>`).join('')}</select></label>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" id="modeReset">Use the suggested ${esc(MODES[P.mode].n)} plan</button></div>
+    <hr class="sep"><b class="small">✨ Revise this plan with ${esc(AIN())}</b>
+    <p class="note" style="margin:2px 0 6px">Sends your mode, plan, available time, the minutes you actually logged, your check-ins and each language’s pace guide. Paste the reply back to compare it with your plan before using it.</p>
+    <label class="f">What should change? <span class="note">(optional)</span><textarea rows="2" id="revAsk" maxlength="400" placeholder="e.g. I can’t study on Wednesdays, and I want more speaking">${esc(revAsk)}</textarea></label>
+    <div class="row"><button class="btn pri sm" id="revOpen">${AIB()}</button><button class="btn sm" id="revCopy">Copy</button></div>
+    <label class="f" style="margin-top:8px">Paste the reply<textarea rows="3" id="revIn" placeholder="Paste ${esc(AIN())}’s whole reply here"></textarea></label>
+    <div class="row"><button class="btn sm" id="revRead">Compare with my plan</button></div>
+    ${revErr ? `<p class="err">${esc(revErr)}</p>` : ''}
+    ${revDraft ? `<div class="revd">${revDraft.why ? `<p class="small" style="margin:0 0 8px"><b>Why:</b> ${esc(revDraft.why)}</p>` : ''}
+      ${[...DOW.map((d, i) => [d, P.week[i] || '—', revDraft.week[i] || '—']), ['Weekly goal', num(P.weeklyGoal) + ' min', revDraft.weeklyGoal + ' min'], ['Low-energy day', P.minimum || '—', revDraft.minimum || '—'], ['Flashcards', P.cards || '—', revDraft.cards || '—']]
+        .map(([d, a, b]) => `<div class="rvr"><b class="small">${esc(d)}</b><div class="rvc"><div><span class="note">Now</span><p>${esc(String(a))}</p></div><div class="${String(a) !== String(b) ? 'chg' : ''}"><span class="note">Suggested</span><p>${esc(String(b))}</p></div></div></div>`).join('')}
+      <div class="row" style="margin-top:8px"><button class="btn pri sm" id="revApply">Use this plan</button><button class="btn sm" id="revDrop">Keep my plan</button></div></div>` : ''}`;
+}
+function wireRevise(el){
+  el.querySelectorAll('[data-pf]').forEach(i => i.addEventListener('change', () => { const f = i.dataset.pf; S.plan.prefs = prefs();
+    S.plan.prefs[f] = (f === 'wd' || f === 'we' || f === 'off') ? Math.round(num(i.value)) : (i.value.trim() || PREF0[f]); save(); }));
+  $('modeReset').onclick = async () => { if(await ask('Replace the plan, goals and flashcard settings for ' + MODES[S.plan.mode].n + ' with a new suggested plan from your available time?', 'Replace')){ setMode(S.plan.mode, true); vSettings(); } };
+  $('revAsk').oninput = e => { revAsk = e.target.value; };
+  $('revOpen').onclick = () => openClaude(revisePrompt());
+  $('revCopy').onclick = () => copyText(revisePrompt(), ok => toast(ok ? 'Request copied' : 'Couldn’t copy'));
+  $('revRead').onclick = () => { try{ revDraft = readRevision($('revIn').value); revErr = ''; }catch(e){ revDraft = null; revErr = e.message; } vSettings(); setTimeout(() => { const c = el.querySelector('.revd') || el.querySelector('#modeCard .err'); if(c) c.scrollIntoView({block:'center'}); }, 30); };
+  if($('revApply')) $('revApply').onclick = () => { const P = S.plan, D = revDraft;
+    modeFields.forEach(f => P[f] = f === 'week' ? D.week.slice() : D[f]); stashMode(); revDraft = null; save(); toast('Plan updated for ' + MODES[P.mode].n); vSettings(); };
+  if($('revDrop')) $('revDrop').onclick = () => { revDraft = null; vSettings(); };
 }
 const modeFields = ['week', 'minimum', 'dailyMin', 'weeklyGoal', 'cards'];
 function stashMode(){ const P = S.plan; P.modes[P.mode] = {}; modeFields.forEach(f => P.modes[P.mode][f] = f === 'week' ? P.week.slice() : P[f]); }
@@ -704,12 +802,12 @@ function secPerReview(){ let r = 0, m = 0; for(let i = 1; i <= 30; i++){ const d
 function modeCardHtml(){
   const P = S.plan, M = MODES[P.mode], spr = secPerReview();
   return `<div class="card" id="modeCard"><h2>Study mode</h2>
-    <p class="hint">A plan for each state, so a hard stretch means a lighter plan instead of quitting. Each mode keeps its own weekly plan, goals and flashcard settings below. The weekly check-in on the Today tab suggests when to switch; you decide.</p>
+    <p class="hint">A plan for each state, so a hard stretch means a lighter plan instead of quitting. Each mode keeps its own weekly plan, goals and flashcard settings below, and you can rewrite them yourself or revise them with your AI chat. The weekly check-in on the Today tab suggests when to switch; you decide.</p>
     <div class="modes">${MODE_ORDER.map(k => `<button type="button" data-setmode="${k}" aria-pressed="${P.mode === k}"><span class="mi">${MODES[k].ic}</span><b>${MODES[k].n}</b><span class="note">${esc(MODES[k].when)}</span></button>`).join('')}</div>
     <p class="small" style="margin:10px 0 0"><b>${M.ic} ${esc(M.n)}:</b> ${esc(M.how)}</p>
     <label class="f" style="margin:10px 0 6px">Flashcard settings for this mode<textarea rows="2" id="pCards" maxlength="400" placeholder="e.g. Vocab 5 new a day, max 80 reviews">${esc(P.cards || '')}</textarea></label>
     <div class="row"><label class="f" style="max-width:170px">Workload check: new cards a day<input type="number" id="fcNew" min="0" max="100" value="10"></label><span class="note" id="fcOut"></span></div>
-    <div class="row" style="margin-top:8px"><button class="btn sm" id="modeReset">Use the suggested ${esc(M.n)} plan</button></div>
+    ${reviseHtml()}
     ${S.langs.map(l => `<details class="gdl"><summary>${esc(l.flag + ' ' + l.name)}: what to do in ${esc(M.n)} mode</summary><p class="note" style="margin:6px 0">${esc({reentry:'Start with reviews only. Minimum day: ' + guideOf(l).min + '.', normal:'New cards: ' + guideOf(l).nw + (guideOf(l).sc ? ', ' + guideOf(l).sc : '') + '. Keep reviews under about ' + guideOf(l).mx + ' a day.', early:guideOf(l).early + '.', maint:guideOf(l).maint + '.'}[P.mode])}</p>${guideHtml(l)}</details>`).join('')}
     <p class="note" style="margin-top:8px" data-spr="${spr}">Hours and splits are planning estimates from FSI, DLI and CEFR course hours. Adjust them to your own numbers after 4–6 weeks.</p></div>`;
 }
@@ -719,7 +817,7 @@ function wireModeCard(el){
   const fc = () => { const n = Math.max(0, num($('fcNew').value)), spr = secPerReview(); const lo = Math.round(n * 8), hi = Math.round(n * 12);
     $('fcOut').innerHTML = n ? 'After about a month: <b>' + lo + '–' + hi + ' reviews a day</b>, about ' + Math.round(lo * spr / 60) + '–' + Math.round(hi * spr / 60) + ' min (at your ' + Math.round(spr) + ' sec per review).' : 'Reviews only: your daily count shrinks over the next few weeks.'; };
   $('fcNew').oninput = fc; fc();
-  $('modeReset').onclick = async () => { if(await ask('Replace the plan, goals and flashcard settings for ' + MODES[S.plan.mode].n + ' with the suggested ones?', 'Replace')){ setMode(S.plan.mode, true); vSettings(); } };
+  wireRevise(el);
 }
 const DEFAULT_ACTS = [['Flashcard reviews', null], ['Lesson', null], ['Reading', null], ['Listening / immersion', null], ['Speaking practice', null]];
 // what kind of study each activity is, for the Time spent breakdown
