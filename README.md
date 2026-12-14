@@ -6,7 +6,7 @@
 
 **Study Log & Weekly Quizzes: track every language you're learning, sync with Anki, get quizzed on what you actually studied, and keep a journal with corrections**
 
-![Version](https://img.shields.io/badge/version-2026--11--30-2C4A8A)
+![Version](https://img.shields.io/badge/version-2026--12--14-2C4A8A)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-C8442B)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -29,7 +29,11 @@ A Better Language Tracker keeps your study log, goals, word lists and weekly qui
 
 - **Any language.** Start from a preset (Japanese, Korean, Mandarin, Tagalog, Spanish, French, German, Italian, Portuguese, Russian, Vietnamese, Arabic, Hindi) or add your own. Each language has its own color, flag, level notes, counts, goal date and quiz mix. Right-to-left scripts display correctly.
 - **Suggested Anki decks for every preset.** A starter deck, travel phrases and next steps for each language, picked from AnkiWeb ratings (thumbs up / down shown where known) and learner guides like Refold and TheMoeWay, with a link to each deck on AnkiWeb. Decks you already have are marked. Where no highly-rated deck exists, it says so.
-- **Today at a glance.** Today's plan from your weekly schedule, a low-energy-day minimum, your day streak, days studied this week, and minutes against your weekly goal. Tap any day of the week to edit it.
+- **Study modes that change with you.** Four plans for four states: **Getting back in** (after a break), **Steady** (an efficient routine you can keep up), **Running low** (early signs of burnout) and **Burned out** (protect what you know at the lowest cost). Each mode keeps its own weekly plan, goals, low-energy minimum and flashcard settings, and switching swaps them in without losing the others. Each starts from a suggested plan built for your languages, which you can rewrite.
+- **Weekly burnout check-in.** On your quiz day, three quick 1–5 questions (drained, felt pointless, not improving), based on the three parts of learner burnout researchers measure. Together with how much of your plan you actually did and any missed days in a row, the tracker suggests when to drop to a lighter mode, when to come back up, and when you're due a planned light week. It only suggests; you decide.
+- **Pace guide for every preset.** For each language: its difficulty for English speakers, rough hours to travel conversation and to simple reading, how to split a normal week (flashcards, grammar, script, reading, listening, speaking, writing), sustainable new cards per day and a review cap, the burnout trap to watch for, what to cut first when you're running low, a 10-minute minimum day, and free resources. Pick a focus (conversation, reading, or both) and the split tilts toward it.
+- **Flashcard workload check.** Type a number of new cards a day and see roughly how many reviews and minutes a day that adds up to after a month, timed from your own Anki history.
+- **Today at a glance.** Today's plan from your current mode, a low-energy-day minimum, your day streak (one missed day doesn't break it, two in a row do), days studied this week, and minutes against your weekly goal. Tap any day of the week to edit it.
 - **Study log.** Minutes per language (with +10 / +30 buttons), what you did from your own list of activities, and a note. Go back and fix any day.
 - **Counts and milestones.** Track words, kanji, characters, lessons or phrases. Give a count a milestone and a date, and see how many per week you need and whether you're on pace, based on your own updates.
 - **Trip and goal countdowns** for each language.
@@ -128,7 +132,7 @@ The tracker never changes anything in Anki except the optional `tracker::forgett
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-Language-Tracker-2026-11-29.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
+Only the newest release is kept in the repo: `A-Better-Language-Tracker-2026-12-14.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -138,6 +142,7 @@ Every release so far, newest first. Older releases are listed for reference; onl
 
 | Version | Notes |
 |---|---|
+| **2026-12-14** | **Study modes and burnout check-ins.** Pick a plan for where you are: Getting back in, Steady, Running low or Burned out. Each mode keeps its own weekly plan, goals, minimum and flashcard settings. A weekly 1–5 check-in plus how much of your plan you did suggests when to switch, and when to plan a light week. Every preset language has a pace guide: hours to travel level and simple reading, a weekly time split, new cards per day, its burnout trap and what to cut first, a 10-minute minimum day and free resources. Choose a focus per language (conversation, reading or both). There's also a workload check for new cards per day, and the streak now survives a single missed day. Your AI check-in request includes your mode and check-in. |
 | **2026-11-30** | **A fresher look.** The tabs have icons and sit in one row on a computer. On phones they move to a bar at the bottom, within thumb reach: Today, Log, Quiz and Journal, with Words, Anki, History and Settings under **More**. Today's plan reads as a timeline: each step gets its own row with its time, its length, and the parts of the session listed underneath. Softer cards, buttons and fields, panels that slide up on phones, and slightly larger, cleaner type, matching A Better Life Tracker. Nothing about how the app works or your data changes. |
 | **2026-11-29** | **Natural language in quizzes and drills.** The weekly quiz, study plan and "Go over my mistakes" requests now tell your AI chat to write only natural, everyday sentences: no forcing a word where people wouldn't use it, no doubled meanings, and signs, announcements and texts that read like real ones, with a final check before it replies. A new **🚩 Sounds unnatural?** button on every AI-written question lets you flag ones that still slip through; your next requests include them as examples to avoid. Requests already made this week are rebuilt with the new rules. |
 | **2026-11-25** | **Backup reminders on phones.** The 7-day backup reminder is now checked again whenever the app comes back on screen, and every hour while it stays open. A tracker added to a phone's Home Screen is usually resumed instead of reloaded, so before this the reminder could be missed for weeks. |

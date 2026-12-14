@@ -56,6 +56,16 @@
   .sync.bad{color:var(--warn)} .sync.bad::before{background:var(--warn);opacity:1}
   .nudge{font:inherit;font-size:11.5px;font-weight:600;border:0;background:none;color:var(--ink-soft);padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
   .nudge.due{color:var(--warn)}
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .modes button{font:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+  .modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .modes .mi{font-size:20px}
+  .ck{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .ckq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}
+  .spl{display:flex;flex-wrap:wrap;gap:3px;font-size:11px;line-height:1.2}
+  .spl span{background:color-mix(in srgb,var(--accent) 14%,transparent);padding:4px 7px;border-radius:7px;min-width:64px;white-space:nowrap}
+  .spl span b{display:block}
+  details.gdl{margin-top:8px} details.gdl summary{cursor:pointer;font-weight:600;font-size:13.5px}
   .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;box-shadow:var(--shadow-sm)}
   .seg button{font:inherit;font-size:12.5px;font-weight:600;border:0;background:transparent;color:var(--ink-soft);padding:5px 12px;border-radius:7px;cursor:pointer}
   .seg button:hover{color:var(--ink)}
@@ -317,7 +327,7 @@
 <body>
 <div id="nojs" style="max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:40px auto;padding:22px 24px;border:1px solid #E4E7EC;border-radius:16px;background:#fff;color:#101828;font:15px/1.6 system-ui,-apple-system,sans-serif">
   <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em">A Better Language Tracker</h1>
-  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-11-30 · by SeanwithanAI</p>
+  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-12-14 · by SeanwithanAI</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Language-Tracker/">seanwithanai.github.io/A-Better-Language-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -329,7 +339,7 @@
   <header>
     <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A Better Language Tracker logo"><defs><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6FD9"/><stop offset="1" stop-color="#2c4a8a"/></linearGradient><linearGradient id="lgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lbg)"/><rect width="64" height="64" rx="15" fill="url(#lgl)"/><path d="M12 14h24a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-7 6v-6h-5a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill="#fff"/><path d="M30 29h22a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-4v6l-7-6H30a5 5 0 0 1-5-5V34a5 5 0 0 1 5-5z" fill="#c8442b"/><text x="24" y="32" font-size="15" font-weight="800" text-anchor="middle" fill="#2c4a8a" font-family="system-ui,sans-serif">A</text><text x="41" y="46" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Hiragino Sans','Noto Sans JP',system-ui,sans-serif">あ</text><circle cx="52" cy="13" r="5" fill="#fff"/><path d="M49.6 13l1.7 1.7 3.2-3.4" stroke="#2f7d4f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="bname">A Better Language Tracker<small>Study Log &amp; Weekly Quizzes</small><small class="by">by SeanwithanAI</small></span>
-      <span class="ver" id="appVer">2026-11-30</span></div>
+      <span class="ver" id="appVer">2026-12-14</span></div>
     <div class="headright">
       <span class="syncwrap"><span class="sync" id="sync" role="status">Loading…</span>
       <button type="button" class="nudge" id="nudge" hidden></button></span>
@@ -434,7 +444,7 @@ async function downloadBundle(o){
 }
 
 /* ================================================================ app */
-const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-11-30', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-12-14', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Language-Tracker
 const KEY = 'langtracker-v1', THEME_KEY = 'langtracker-theme';
 const DAY = 864e5, BK_DAYS = 7;
@@ -508,9 +518,208 @@ const PRESETS = [
   {code:'', name:'Other', native:'', flag:'🌐', color:'#6b5bd9', counters:[['Vocabulary words', 3000]], skills:[['vocab', 5], ['grammar', 4], ['reading', 3]]}
 ];
 function langFromPreset(p, customName){
-  return {id:uid(), code:p.code, name:customName || p.name, native:p.native, flag:p.flag, color:p.color, notes:'', goal:null,
+  return {id:uid(), code:p.code, name:customName || p.name, native:p.native, flag:p.flag, color:p.color, notes:'', goal:null, focus:'bal',
     counters:p.counters.map(([name, target, words]) => ({id:uid(), name, target:target || 0, value:0, milestone:null, words:!!words, hist:[]})),
     skills:p.skills.map(([k, n]) => ({k, name:SK[k].name, n}))};
+}
+/* ---- pace guide: per-language numbers for the study modes (planning estimates from FSI / DLI / CEFR course hours; tune to your own data) ---- */
+// sp = share of a normal week: [flashcards, grammar, script, reading, listening, speaking, writing] in %
+const GUIDE = {
+  ja:{cat:'IV (88 weeks)', a2:[480, 550], b1:'900–1,200 (est.)', sp:[20, 20, 10, 15, 20, 10, 5], nw:'5–7 words', sc:'1–3 kanji', mx:100,
+    trap:'Running several decks and courses at once (vocab + kanji + grammar decks + a textbook)', early:'Pause new kanji and grammar cards; keep reviews and graded reading', maint:'Reviews only (about 40 a day); one graded-reader story a week',
+    min:'5 min of vocab reviews + read one graded-reader page out loud', res:'Tadoku free graded readers, NHK News Web Easy, textbook dialogues for shadowing, Satori Reader (free episodes)',
+    conv:'Shadow audio you’ve already studied 3×/week, one 30-min tutor lesson, self-talk; slow kanji to 1/day, recognition only', read:'Reading to about 30%: graded readers → NHK News Web Easy → manga; learn new words from what you read'},
+  ko:{cat:'IV (88 weeks)', a2:[480, 550], b1:'900–1,200 (est.)', sp:[20, 20, 0, 20, 25, 10, 5], nw:'8–10 words', sc:'Hangul in week 1, then none', mx:100,
+    trap:'Piling up verb endings and speech levels', early:'Pause new grammar points; keep listening', maint:'Reviews only (about 40 a day) + one episode a week',
+    min:'5 min of reviews + 5 min of shadowing', res:'Storybooks Canada Korean (stories with audio)',
+    conv:'Stick to the polite -요 level for 3 months; speaking to 20%', read:'Reading to 30%; learn Sino-Korean word families'},
+  zh:{cat:'IV (88 weeks)', a2:[480, 550], b1:'900–1,200 (est.)', sp:[20, 5, 15, 15, 25, 15, 5], nw:'5–8 words', sc:'3–5 characters (or words only)', mx:100,
+    trap:'The character treadmill', early:'Pause new characters; keep listening', maint:'Reviews only (about 40 a day), no new characters',
+    min:'5 min of reviews + 5 min of tone shadowing', res:'Storybooks Canada Mandarin (audio), Du Chinese free lessons, free HSK-graded stories (Pinyora / Read Mandarin)',
+    conv:'Words-only flashcards (no handwriting); 10 min of tones a day', read:'5 characters a day; reading to 30%'},
+  tl:{cat:'III (44 weeks, older list)', a2:[300, 400], b1:'550–750 (est.)', sp:[15, 10, 0, 10, 30, 30, 5], nw:'3–5 phrases', sc:'', mx:50,
+    trap:'Taking on the whole verb focus system at once', early:'Just the daily phrase + one family chat; no new verb forms', maint:'Say a phrase a day out loud; normal family contact',
+    min:'Say today’s phrase 3 times and use it in one message', res:'tagaloglearning.com (free daily dialogues and Anki decks), Loecsen (free A1 audio), Go Filipino podcast, Storybooks Canada Tagalog',
+    conv:'Actor focus (-um-, mag-) for about 15 verbs, plus object focus (-in) for definite things; a weekly 10-min call with a speaker', read:'Storybooks Canada Tagalog stories; keep reading under 25% if speaking is the goal'},
+  es:{cat:'I (30 weeks)', a2:[150, 250], b1:'300–400', sp:[15, 15, 0, 20, 25, 20, 5], nw:'10–15 words', sc:'', mx:150,
+    trap:'Grinding conjugation tables', early:'Pause new verb-form cards; keep input', maint:'Reviews (about 50 a day) + one podcast a week',
+    min:'5 min of reviews + 5 min of an audio story', res:'Language Transfer Complete Spanish (free), Global Storybooks Spanish',
+    conv:'Listening + speaking to 55%; sentence cards with audio; 20% fewer new cards', read:'Reading to 35%; learn words from readers; up to 15 new cards a day'},
+  fr:{cat:'I (30 weeks)', a2:[200, 250], b1:'350–400', sp:[15, 15, 0, 20, 25, 20, 5], nw:'10–15 words', sc:'', mx:150,
+    trap:'Reading improves but listening lags behind', early:'Cut new cards in half; add listening', maint:'Reviews (about 50 a day) + easy audio',
+    min:'5 min of reviews + 5 min of listen-and-read', res:'Language Transfer Intro to French (free), Global Storybooks French',
+    conv:'Listening to 35%; dictation twice a week', read:'Reading to 35%; read along with audio to link spelling and sound'},
+  de:{cat:'II (36 weeks)', a2:[150, 300], b1:'260–490', sp:[20, 20, 0, 20, 20, 15, 5], nw:'10 words (with the article)', sc:'', mx:120,
+    trap:'Case and adjective-ending tables', early:'Freeze declension drills; read graded stories', maint:'Reviews only (about 40 a day)',
+    min:'5 min of reviews + one short story', res:'Language Transfer Complete German (free, unfinished), Global Storybooks German',
+    conv:'Speak in chunks that carry the gender; grammar down to 15%', read:'Reading to 30%; drill only the case forms you meet in texts'},
+  it:{cat:'I (24 weeks)', a2:[150, 240], b1:'300–400', sp:[15, 15, 0, 20, 25, 20, 5], nw:'10–15 words', sc:'', mx:150,
+    trap:'Collecting cognates instead of using them', early:'Pause new cards; keep audio', maint:'Reviews only (about 50 a day)',
+    min:'5 min of reviews + 5 min of audio', res:'Language Transfer Intro to Italian (free), Storybooks Canada Italian',
+    conv:'Listening + speaking to 55%; sentence cards with audio', read:'Reading to 35%; learn words from readers'},
+  pt:{cat:'I (24 weeks)', a2:[150, 240], b1:'300–400', sp:[15, 15, 0, 15, 30, 20, 5], nw:'10–15 words', sc:'', mx:150,
+    trap:'“I can read it but can’t hear it”', early:'Pause new cards; listening only', maint:'Reviews (about 50 a day) + audio',
+    min:'10 min of audio with a transcript', res:'FSI From Spanish to Portuguese (public domain), Storybooks Canada Portuguese',
+    conv:'Listening + speaking to 55%; sentence cards with audio', read:'Reading to 35%; learn words from readers'},
+  ru:{cat:'III (44 weeks)', a2:[300, 400], b1:'550–750 (est.)', sp:[20, 20, 5, 20, 20, 10, 5], nw:'8–10 words (stress marked)', sc:'Cyrillic: 5 letters a day for 2 weeks', mx:100,
+    trap:'Case paradigms', early:'Pause new grammar; read texts with stress marks', maint:'Reviews only (about 40 a day)',
+    min:'5 min of reviews + 5 min reading a stressed text out loud', res:'FSI Russian (public domain), Storybooks Canada Russian',
+    conv:'Shadow stress-marked audio 3×/week', read:'Reading to 30% (stressed texts); learn cases from what you read'},
+  vi:{cat:'III (44 weeks)', a2:[300, 400], b1:'550–750 (est.)', sp:[15, 5, 10, 15, 30, 20, 5], nw:'8–10 words (with audio)', sc:'5 min of tone drills', mx:100,
+    trap:'Getting frustrated with tones when speaking', early:'Stop speaking drills; a listening-only week', maint:'Reviews (about 40 a day) + audio',
+    min:'10 min of tone-pair listening and shadowing', res:'Storybooks Canada Vietnamese; a tutor is worth paying for, since tones need feedback',
+    conv:'Listening + speaking to 60%; a tutor once a week', read:'Reading to 25% (the script is easy; vocabulary is the gate)'},
+  ar:{cat:'IV (88 weeks)', a2:[480, 550], b1:'900–1,200 MSA (est.)', sp:[15, 15, 10, 15, 25, 15, 5], nw:'5–8 words', sc:'Script: 2–3 letters a day for 3 weeks', mx:80,
+    trap:'Learning standard Arabic (MSA) and a spoken dialect at the same time', early:'Drop to one variety for 2 weeks (the dialect if speaking is the goal)', maint:'Reviews (about 30 a day) + dialect audio',
+    min:'5 min of reviews + 5 min of dialect audio', res:'Language Transfer Intro to Arabic (free), FSI Levantine / Saudi courses (public domain), Storybooks Canada Arabic',
+    conv:'Dialect for listening and speaking (60%), MSA reading 10%. Pick the dialect of the people you’ll talk to', read:'MSA reading to 35%, dialect listening 15%'},
+  hi:{cat:'III (44 weeks)', a2:[300, 480], b1:'550–750 (est.)', sp:[15, 15, 10, 15, 25, 15, 5], nw:'8–10 words', sc:'Devanagari: 5–8 letters a day for 3 weeks', mx:100,
+    trap:'Taking on the script and grammatical gender at the same time', early:'A week of audio input, no new script', maint:'Reviews only (about 40 a day)',
+    min:'5 min of reviews + 5 min of a song or dialogue', res:'FSI Hindi (public domain), Storybooks Canada Hindi',
+    conv:'Hinglish-friendly speaking; script down to 5% after week 3', read:'Devanagari reading to 30%'},
+  '':{cat:'Check its FSI category', a2:[150, 550], b1:'300–1,200', sp:[15, 15, 5, 20, 25, 15, 5], nw:'8–10 words', sc:'5 a day if it has a new script', mx:100,
+    trap:'Whatever is hardest in this language (script, tones, cases)', early:'Pause the hardest stream of new cards; keep input', maint:'Reviews only (about 40 a day)',
+    min:'5 min of reviews + 5 min of audio', res:'Anki (free) + an FSI course if one exists; Global Storybooks (50+ languages)',
+    conv:'Listening + speaking at least 50%', read:'Reading at least 35%'}
+};
+const SPLIT = ['Flashcards', 'Grammar', 'Script', 'Reading', 'Listening', 'Speaking', 'Writing'];
+const FOCI = {bal:'Balanced', conv:'Conversation', read:'Reading', both:'Conversation + reading'};
+const guideOf = l => GUIDE[(l && l.code) || ''] || GUIDE[''];
+// the week split, tilted toward the language's focus (speaking/listening or reading), still adds up to 100
+function splitOf(l){
+  const s = guideOf(l).sp.slice(), f = l.focus || 'bal';
+  const tilt = (to, n) => { let left = n; [0, 1, 2, 6].forEach(i => { const take = Math.min(left, Math.floor(s[i] / 2)); s[i] -= take; left -= take; }); const got = n - left; to.forEach((i, k) => s[i] += Math.round(got / to.length) + (k === 0 ? got - Math.round(got / to.length) * to.length : 0)); };
+  if(f === 'conv') tilt([4, 5], 15); else if(f === 'read') tilt([3], 15); else if(f === 'both') tilt([3, 4, 5], 18);
+  return s;
+}
+function guideHtml(l){
+  const g = guideOf(l), sp = splitOf(l), mo = g.a2.map(h => Math.round(h / 21.7));
+  return `<div class="gd"><p class="note" style="margin:0 0 6px">FSI category ${esc(g.cat)} for English speakers. Travel conversation (about A2) takes roughly <b>${g.a2[0]}–${g.a2[1]} hours</b> (${mo[0]}–${mo[1]} months at 5 h a week); reading simple native material (about B1) roughly ${esc(g.b1)} hours.</p>
+    <div class="spl">${sp.map((v, i) => v ? `<span style="flex:${v}" title="${SPLIT[i]} ${v}%"><b>${v}%</b>${SPLIT[i]}</span>` : '').join('')}</div>
+    <p class="note" style="margin:6px 0 0">New cards a day: <b>${esc(g.nw)}</b>${g.sc ? ' · ' + esc(g.sc) : ''} · keep reviews under about ${g.mx} a day.<br>
+    <b>Watch out for:</b> ${esc(g.trap)}.<br><b>Free resources:</b> ${esc(g.res)}.${(l.focus === 'conv' || l.focus === 'both') ? '<br><b>Conversation focus:</b> ' + esc(g.conv) + '.' : ''}${(l.focus === 'read' || l.focus === 'both') ? '<br><b>Reading focus:</b> ' + esc(g.read) + '.' : ''}</p></div>`;
+}
+
+/* ---- study modes: a plan for each state, so a hard stretch means a lighter plan, not a lapse ---- */
+const MODES = {
+  reentry:{n:'Getting back in', ic:'🌱', pct:50, when:'After a break of a week or more, or coming out of burnout. 2–4 weeks.',
+    how:'No new flashcards until your review backlog is gone, short sessions, and one easy thing you enjoy. Add new cards back at about half your normal rate in week 2 or 3.'},
+  normal:{n:'Steady', ic:'🎯', pct:100, when:'When check-ins are mostly 1s and 2s and you’re hitting most of your plan.',
+    how:'Short, spaced sessions most days. New cards at about a tenth of your daily reviews, a review cap, and most of your time on input and speaking for your goal.'},
+  early:{n:'Running low', ic:'🪫', pct:40, when:'Study feels draining or pointless, or you’ve done under 60% of your plan for two weeks. 1–2 weeks.',
+    how:'Cut new cards to 0–3 a day and pause the hardest stream (kanji, characters, cases). Keep reviews short and swap textbook time for things you enjoy. Skip anything that feels like a test.'},
+  maint:{n:'Burned out', ic:'🛟', pct:20, when:'You dread studying or keep skipping even the minimum. 2–4 weeks.',
+    how:'Protect what you know at the lowest cost: reviews only, with a hard cap, plus anything in the language you’d watch or listen to anyway. Then come back through “Getting back in”.'}
+};
+const MODE_ORDER = ['reentry', 'normal', 'early', 'maint'];
+// a starting plan for a mode, built from your languages (you can rewrite every line)
+function suggestMode(k){
+  const L = S.langs[0], N = L ? L.name : 'Study', g = guideOf(L), L2 = S.langs[1], N2 = L2 && L2.name, g2 = guideOf(L2);
+  const t2 = L2 ? ' · 12:15 PM ' + N2 + ': ' : '';
+  const W = {
+    normal:[`7:00 PM ${N}: flashcards (15 min) + next lesson (20 min) (35 min)${t2 ? t2 + 'phrase or audio (10 min)' : ''}`,
+      `7:00 PM ${N}: flashcards (15 min) + reading (20 min) (35 min)${t2 ? t2 + 'phrase or audio (10 min)' : ''}`,
+      `7:00 PM ${N}: flashcards (15 min) + shadow audio you’ve already studied (15 min) (30 min)${t2 ? t2 + 'phrase or audio (10 min)' : ''}`,
+      `7:00 PM ${N}: flashcards (15 min) + next lesson (20 min) (35 min)`,
+      `7:00 PM ${N}: flashcards (15 min) + something fun: a show, music or YouTube (20 min) (35 min)${t2 ? t2 + 'phrase or audio (10 min)' : ''}`,
+      `10:00 AM ${N}: flashcards (15 min) + speaking: tutor, exchange or talking to yourself (30 min) + reading (20 min) (65 min)`,
+      `10:00 AM ${N}: flashcards (10 min) + weekly check-in and quiz (20 min) + journal (15 min) (45 min)${L2 ? ' · ' + N2 + ': a chat with a speaker (10 min)' : ''}`],
+    reentry:[`7:00 PM ${N}: flashcard reviews only (15 min) + reading (15 min) (30 min)`, `7:00 PM ${N}: reviews only (15 min)`,
+      `7:00 PM ${N}: reviews (15 min) + shadow audio you know (10 min) (25 min)`, `7:00 PM ${N}: reviews only (15 min)`, `Rest day, or reviews if you feel like it`,
+      `10:00 AM ${N}: reviews (15 min) + reading or a show you enjoy (20 min) (35 min)`, `10:00 AM ${N}: reviews (10 min) + weekly check-in (10 min) (20 min)${L2 ? ' · ' + N2 + ': ' + g2.min : ''}`],
+    early:[`7:00 PM ${N}: reviews, capped (15 min) + something fun (15 min) (30 min)`, `7:00 PM ${N}: reviews (15 min)`, `7:00 PM ${N}: reviews (15 min) + something fun (15 min) (30 min)`,
+      `7:00 PM ${N}: reviews (15 min)`, `Night off`, `10:00 AM ${N}: reviews (10 min) + a show, music or easy reading (30 min) (40 min)`, `10:00 AM ${N}: reviews (10 min) + weekly check-in (5 min) (15 min)`],
+    maint:[`${N}: reviews only (10 min)`, `${N}: reviews only (10 min)`, `${N}: reviews only (10 min)`, `${N}: reviews only (10 min)`, `${N}: reviews only (10 min)`, `Off`, `${N}: reviews (10 min) + weekly check-in (5 min) (15 min)`]
+  }[k];
+  const goal = {normal:300, reentry:150, early:130, maint:60}[k];
+  const cards = {normal:`New cards: ${g.nw} a day${g.sc ? ', ' + g.sc : ''}. Cap reviews at about ${g.mx} a day. FSRS on, 90% retention.`,
+    reentry:'Week 1: 0 new cards until the backlog is gone; cap reviews so they fit in 15–20 min. Week 2: about half your normal new cards.',
+    early:'0–3 new cards a day; pause the hardest deck. ' + g.early + '.', maint:'No new cards. ' + g.maint + '.'}[k];
+  return {week:W, minimum:k === 'maint' ? 'Open your flashcards and do 20 cards, or 10 min of audio in the language.' : g.min, dailyMin:k === 'maint' ? 5 : 10, weeklyGoal:goal, cards};
+}
+const modeFields = ['week', 'minimum', 'dailyMin', 'weeklyGoal', 'cards'];
+function stashMode(){ const P = S.plan; P.modes[P.mode] = {}; modeFields.forEach(f => P.modes[P.mode][f] = f === 'week' ? P.week.slice() : P[f]); }
+function setMode(k, fresh){
+  const P = S.plan; if(!MODES[k]) return;
+  stashMode();
+  const st = P.modes[k], m = (!fresh && st && Array.isArray(st.week) && st.week.some(x => String(x || '').trim())) ? st : suggestMode(k);
+  modeFields.forEach(f => P[f] = f === 'week' ? m.week.slice() : m[f]);
+  if(k !== P.mode) P.modeLog.push({mode:k, from:todayStr()});
+  P.mode = k; P.modeSince = todayStr(); if(k !== 'normal') P.lastLight = todayStr();
+  P.modes[k] = {}; modeFields.forEach(f => P.modes[k][f] = f === 'week' ? P.week.slice() : P[f]);
+  save();
+}
+const modeWeeks = () => Math.floor((today() - parseYmd(S.plan.modeSince || todayStr())) / (7 * DAY)) + 1;
+// how much of the plan got done, for a week starting on mon
+function planDone(mon){ const g = num(S.plan.weeklyGoal); return g ? weekMinutes(mon).t / g : null; }
+function missRun(){ let d = addDays(today(), -1), run = 0, best = 0; for(let i = 0; i < 7; i++){ if(studied(S.days[ymd(d)])){ run = 0; } else { run++; best = Math.max(best, run); } d = addDays(d, -1); } return best; }
+function lastStudied(){ const ks = Object.keys(S.days).filter(k => studied(S.days[k])).sort(); return ks.length ? parseYmd(ks[ks.length - 1]) : null; }
+// what the numbers and the last two check-ins say about switching modes
+function modeAdvice(){
+  const P = S.plan, mon = mondayOf(today()), lw = addDays(mon, -7), pw = addDays(mon, -14);
+  const d1 = planDone(lw), d2 = planDone(pw), miss = missRun(), ls = lastStudied();
+  const C = P.checks.slice(-2), c = C[C.length - 1], cp = C.length > 1 ? C[0] : null;
+  const sum = x => x ? x.ex + x.cy + x.ef : 0, mx = x => x ? Math.max(x.ex, x.cy, x.ef) : 0;
+  const sig = [];
+  if(d1 != null && d1 < 0.6 && d2 != null && d2 < 0.6) sig.push('under 60% of your plan two weeks running');
+  if(miss >= 2) sig.push('missed ' + miss + ' days in a row lately');
+  const why = [];
+  if(c) why.push('check-in: ' + c.ex + '/' + c.cy + '/' + c.ef);
+  why.push(...sig);
+  let to = null;
+  const gap = ls ? Math.round((today() - ls) / DAY) : 99;
+  if(gap >= 7 && P.mode !== 'reentry' && P.mode !== 'maint') { to = 'reentry'; why.unshift('no study for ' + gap + ' days'); }
+  else if(P.mode === 'normal' && ((c && (mx(c) >= 4 || sum(c) >= 9)) || sig.length)) to = 'early';
+  else if(P.mode === 'early' && modeWeeks() >= 2 && c && (mx(c) >= 5 || sum(c) >= 12 || miss >= 3)) to = 'maint';
+  else if(P.mode === 'early' && cp && c && mx(c) <= 2 && mx(cp) <= 2 && !sig.length) to = 'normal';
+  else if(P.mode === 'maint' && cp && c && sum(c) <= 8 && sum(cp) <= 8) to = 'reentry';
+  else if(P.mode === 'reentry' && modeWeeks() >= 3 && c && mx(c) <= 2 && !sig.length && d1 != null && d1 >= 0.8) to = 'normal';
+  const light = P.mode === 'normal' && !to && P.lastLight && (today() - parseYmd(P.lastLight)) / (7 * DAY) >= 8;
+  return {to, why, light, d1, miss};
+}
+function checkDue(){ const P = S.plan; return S.langs.length && !P.checks.some(x => x.week === weekId(today())) && (today().getDay() + 6) % 7 >= P.quizDay; }
+let ckDraft = {};
+const CKQ = [['ex', 'Studying felt draining. I dreaded starting.'], ['cy', 'It felt pointless. I wondered why I’m doing this.'], ['ef', 'I felt like I wasn’t improving.']];
+function modeTodayHtml(){
+  if(!S.langs.length) return '';
+  const P = S.plan, M = MODES[P.mode], a = modeAdvice(), due = checkDue();
+  const sugg = a.to && a.to !== P.mode ? `<div class="focus" style="margin-top:10px">${MODES[a.to].ic} Suggestion: switch to <b>${MODES[a.to].n}</b> (${esc(a.why.join('; '))}). <button class="btn pri sm" data-mode="${a.to}" style="margin-left:6px">Switch</button></div>`
+    : a.light ? `<div class="focus" style="margin-top:10px">It’s been 8+ weeks without a light week. Plan one before a busy stretch: one week of <b>Running low</b>, then back to Steady.</div>` : '';
+  return `<div class="card"><div class="langhead"><h2>${M.ic} Study mode: ${esc(M.n)}</h2><span class="note">Week ${modeWeeks()} · since ${short(parseYmd(P.modeSince || todayStr()))}</span></div>
+    <p class="hint" style="margin:0">${esc(M.how)}</p>
+    ${P.cards ? `<p class="note" style="margin:6px 0 0"><b>Flashcards:</b> ${esc(P.cards)}</p>` : ''}
+    ${due ? `<div class="ck"><b class="small">Weekly check-in · 1 = not at all, 5 = very much</b>${CKQ.map(([k, q]) => `<div class="ckq"><span class="small">${q}</span><div class="seg" role="group" aria-label="${esc(q)}">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-ck="${k}" data-v="${n}" aria-pressed="${ckDraft[k] === n}">${n}</button>`).join('')}</div></div>`).join('')}
+      <div class="row"><button class="btn pri sm" id="ckSave" ${CKQ.every(([k]) => ckDraft[k]) ? '' : 'disabled'}>Save check-in</button><span class="note">Last week: ${a.d1 == null ? '—' : Math.round(100 * a.d1) + '% of your plan'}</span></div></div>` : ''}
+    ${sugg}
+    <div class="row" style="margin-top:10px"><button class="btn sm" data-go="settings" data-mplan="1">Change mode or plan</button></div></div>`;
+}
+function wireModeToday(el){
+  el.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { ckDraft[b.dataset.ck] = +b.dataset.v; vToday(); });
+  const s = $('ckSave'); if(s) s.onclick = () => { S.plan.checks.push({week:weekId(today()), at:Date.now(), mode:S.plan.mode, ex:ckDraft.ex, cy:ckDraft.cy, ef:ckDraft.ef}); S.plan.checks = S.plan.checks.slice(-52); ckDraft = {}; save(); toast('Check-in saved'); vToday(); };
+  el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setMode(b.dataset.mode); toast('Switched to ' + MODES[b.dataset.mode].n); render(); });
+  el.querySelectorAll('[data-mplan]').forEach(b => b.addEventListener('click', () => setTimeout(() => { const c = $('modeCard'); if(c) c.scrollIntoView({block:'start'}); }, 30)));
+}
+// seconds per review from your own Anki log (last 30 days), for the workload forecast
+function secPerReview(){ let r = 0, m = 0; for(let i = 1; i <= 30; i++){ const d = S.days[ymd(addDays(today(), -i))]; r += ankiRev(d); m += ankiDayMin(d); } return r >= 100 && m ? Math.max(3, Math.min(30, m * 60 / r)) : 8; }
+function modeCardHtml(){
+  const P = S.plan, M = MODES[P.mode], spr = secPerReview();
+  return `<div class="card" id="modeCard"><h2>Study mode</h2>
+    <p class="hint">A plan for each state, so a hard stretch means a lighter plan instead of quitting. Each mode keeps its own weekly plan, goals and flashcard settings below. The weekly check-in on the Today tab suggests when to switch; you decide.</p>
+    <div class="modes">${MODE_ORDER.map(k => `<button type="button" data-setmode="${k}" aria-pressed="${P.mode === k}"><span class="mi">${MODES[k].ic}</span><b>${MODES[k].n}</b><span class="note">${esc(MODES[k].when)}</span></button>`).join('')}</div>
+    <p class="small" style="margin:10px 0 0"><b>${M.ic} ${esc(M.n)}:</b> ${esc(M.how)}</p>
+    <label class="f" style="margin:10px 0 6px">Flashcard settings for this mode<textarea rows="2" id="pCards" maxlength="400" placeholder="e.g. Vocab 5 new a day, max 80 reviews">${esc(P.cards || '')}</textarea></label>
+    <div class="row"><label class="f" style="max-width:170px">Workload check: new cards a day<input type="number" id="fcNew" min="0" max="100" value="10"></label><span class="note" id="fcOut"></span></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" id="modeReset">Use the suggested ${esc(M.n)} plan</button></div>
+    ${S.langs.map(l => `<details class="gdl"><summary>${esc(l.flag + ' ' + l.name)}: what to do in ${esc(M.n)} mode</summary><p class="note" style="margin:6px 0">${esc({reentry:'Start with reviews only. Minimum day: ' + guideOf(l).min + '.', normal:'New cards: ' + guideOf(l).nw + (guideOf(l).sc ? ', ' + guideOf(l).sc : '') + '. Keep reviews under about ' + guideOf(l).mx + ' a day.', early:guideOf(l).early + '.', maint:guideOf(l).maint + '.'}[P.mode])}</p>${guideHtml(l)}</details>`).join('')}
+    <p class="note" style="margin-top:8px" data-spr="${spr}">Hours and splits are planning estimates from FSI, DLI and CEFR course hours. Adjust them to your own numbers after 4–6 weeks.</p></div>`;
+}
+function wireModeCard(el){
+  el.querySelectorAll('[data-setmode]').forEach(b => b.onclick = () => { if(b.dataset.setmode === S.plan.mode) return; setMode(b.dataset.setmode); toast('Switched to ' + MODES[S.plan.mode].n); vSettings(); });
+  $('pCards').oninput = e => { S.plan.cards = e.target.value; save(); };
+  const fc = () => { const n = Math.max(0, num($('fcNew').value)), spr = secPerReview(); const lo = Math.round(n * 8), hi = Math.round(n * 12);
+    $('fcOut').innerHTML = n ? 'After about a month: <b>' + lo + '–' + hi + ' reviews a day</b>, about ' + Math.round(lo * spr / 60) + '–' + Math.round(hi * spr / 60) + ' min (at your ' + Math.round(spr) + ' sec per review).' : 'Reviews only: your daily count shrinks over the next few weeks.'; };
+  $('fcNew').oninput = fc; fc();
+  $('modeReset').onclick = async () => { if(await ask('Replace the plan, goals and flashcard settings for ' + MODES[S.plan.mode].n + ' with the suggested ones?', 'Replace')){ setMode(S.plan.mode, true); vSettings(); } };
 }
 const DEFAULT_ACTS = [['Flashcard reviews', null], ['Lesson', null], ['Reading', null], ['Listening / immersion', null], ['Speaking practice', null]];
 // what kind of study each activity is, for the Time spent breakdown
@@ -525,7 +734,7 @@ function guessKind(n){ n = String(n || '');
 /* ---- data ---- */
 function blank(){
   return {v:1, langs:[], acts:DEFAULT_ACTS.map(([name, lang]) => ({id:uid(), name, lang, kind:guessKind(name)})), days:{},
-    plan:{week:['', '', '', '', '', '', ''], dailyMin:15, weeklyGoal:300, quizDay:6, minimum:''},
+    plan:{week:['', '', '', '', '', '', ''], dailyMin:15, weeklyGoal:300, quizDay:6, minimum:'', cards:'', mode:'normal', modeSince:null, modes:{}, modeLog:[], checks:[], lastLight:null},
     words:{}, quiz:null, results:[], quizzes:[], studyPlans:[], journal:[], flags:[], lastBackup:null, backupSnooze:null, anki:blankAnki()};
 }
 function blankAnki(){ return {url:'http://127.0.0.1:8765', auto:true, time:true, decks:[], last:null, err:null, trouble:[], dismiss:{}, weeks:{}, checkin:null, cards:{}, quizMiss:{}, quizHit:{}, quizLog:{}, filled:{}};
@@ -546,6 +755,10 @@ function fix(o){
   s.days = s.days && typeof s.days === 'object' ? s.days : {};
   s.plan = Object.assign(b.plan, s.plan || {});
   if(!Array.isArray(s.plan.week) || s.plan.week.length !== 7) s.plan.week = b.plan.week;
+  if(!MODES[s.plan.mode]) s.plan.mode = 'normal';
+  if(!s.plan.modes || typeof s.plan.modes !== 'object') s.plan.modes = {};
+  ['checks', 'modeLog'].forEach(k => { if(!Array.isArray(s.plan[k])) s.plan[k] = []; });
+  s.langs.forEach(l => { if(!FOCI[l.focus]) l.focus = 'bal'; });
   s.words = s.words && typeof s.words === 'object' ? s.words : {};
   s.results = Array.isArray(s.results) ? s.results : [];
   s.anki = Object.assign(blankAnki(), s.anki && typeof s.anki === 'object' ? s.anki : {});
@@ -631,8 +844,10 @@ function dayTotal(d){ if(!d) return 0; return Math.max(Object.values(dayMins(d))
 const ankiRev = d => d && d.anki ? Object.values(d.anki).reduce((t, x) => t + num(x && x.rev), 0) : 0;
 const studied = d => !!d && (dayTotal(d) > 0 || (d.acts || []).length > 0 || ankiRev(d) > 0);
 function streak(){
+  // "never miss twice": one missed day doesn't break the streak, two in a row do
   let d = today(); if(!studied(S.days[ymd(d)])) d = addDays(d, -1);
-  let n = 0; while(studied(S.days[ymd(d)])){ n++; d = addDays(d, -1); }
+  let n = 0;
+  for(;;){ if(studied(S.days[ymd(d)])){ n++; d = addDays(d, -1); } else if(studied(S.days[ymd(addDays(d, -1))])) d = addDays(d, -1); else break; }
   return n;
 }
 function weekMinutes(mon){ let t = 0, n = 0; for(let i = 0; i < 7; i++){ const r = S.days[ymd(addDays(mon, i))]; if(studied(r)){ n++; t += dayTotal(r); } } return {t, n}; }
@@ -810,12 +1025,13 @@ function vToday(){
       <div class="row" style="margin-top:12px"><button class="btn pri" data-logday="${todayStr()}">${tMin || (todayRec && studied(todayRec)) ? 'Edit today’s log' : 'Log today'}</button>
       ${tMin ? `<span class="saved">✓ ${fmtMin(tMin)} today${dmin && tMin < dmin ? ' (your daily minimum is ' + dmin + ')' : ''}</span>` : ''}</div>
     </div>
+    ${modeTodayHtml()}
     ${quizDue() ? `<div class="card quizday"><h2>📝 It’s quiz day</h2><p class="hint" style="margin:0 0 10px">This week’s quiz isn’t done yet. It ranks your skills and picks one to focus on next week.</p><button class="btn pri" data-go="quiz">Take this week’s quiz</button></div>` : ''}
     ${planToday()}
     <div class="card">
       <h2>This week</h2>
       <div class="tiles">
-        <div class="tile streak"><span class="big">${st}</span><span class="lbl">day streak</span></div>
+        <div class="tile streak"><span class="big">${st}</span><span class="lbl" title="One missed day doesn’t break it; two in a row do">day streak</span></div>
         <div class="tile"><span class="big">${wm.n}/7</span><span class="lbl">days studied</span></div>
         <div class="tile"><span class="big">${fmtMin(wm.t)}</span><span class="lbl">${goal ? 'of ' + fmtMin(goal) + ' goal' : 'this week'}</span></div>
       </div>
@@ -839,6 +1055,7 @@ function vToday(){
       <div class="row" style="margin-top:6px"><button class="btn sm" data-go="log" data-counts="1">Update counts</button></div></div>`).join('')}
     <div class="card chart"><div class="langhead"><h2>Study time, last 8 weeks</h2><button class="linkish small" data-go="history">Time by activity →</button></div><div id="chart"></div></div>`;
   $('chart').innerHTML = chartSvg(mon);
+  wireModeToday(el);
   if($('todayPractice')) $('todayPractice').onclick = () => { const qs = practiceQuiz(12); if(qs.length >= 3){ go('quiz'); startQuiz(qs, 'practice'); } else toast('Sync your decks first'); };
   wireCommon(el);
 }
@@ -1850,8 +2067,9 @@ function vSettings(){
         <button class="iconbtn" data-adel="${a.id}" title="Remove" aria-label="Remove ${esc(a.name)}">✕</button></div>`).join('')}
       <div class="row" style="margin-top:8px"><button class="btn sm" id="addAct">+ Add activity</button></div>
     </div>
-    <div class="card"><h2>Weekly plan & goals</h2>
-      <p class="hint">What you plan to do each day. Today’s plan shows on the Today tab.</p>
+    ${modeCardHtml()}
+    <div class="card"><h2>Weekly plan & goals <span class="note">· ${esc(MODES[P.mode].ic + ' ' + MODES[P.mode].n)} mode</span></h2>
+      <p class="hint">What you plan to do each day in this mode. Today’s plan shows on the Today tab. Switching modes swaps in that mode’s plan and keeps this one for later.</p>
       ${DOW.map((d, i) => `<label class="f" style="margin:6px 0">${d}${i === P.quizDay ? ' <span class="note">· quiz day</span>' : ''}<input type="text" data-pw="${i}" value="${esc(P.week[i] || '')}" maxlength="200" placeholder="e.g. Flashcards + 1 grammar lesson"></label>`).join('')}
       <label class="f" style="margin:10px 0 6px">Low-energy day minimum <span class="note">(shown under today’s plan)</span><input type="text" id="pMin" value="${esc(P.minimum || '')}" maxlength="160" placeholder="e.g. Just the vocab reviews on your phone"></label>
       <div class="grid2" style="margin-top:6px">
@@ -1890,6 +2108,9 @@ function langEditor(l){
     <label class="f">Where you’re at <span class="note">(sent with your quiz request)</span><textarea rows="2" data-lf="notes" maxlength="600">${esc(l.notes || '')}</textarea></label>
     <div class="grid2"><label class="f"><span>Goal or trip <span class="note">(optional, shows a countdown)</span></span><input type="text" data-lf="goalLabel" value="${esc(g.label || '')}" maxlength="60" placeholder="e.g. Trip to Japan"></label>
       <label class="f">Goal date<input type="date" data-lf="goalDate" value="${esc(g.date || '')}"></label></div>
+    <hr class="sep"><b class="small">Focus and pace guide</b>
+    <label class="f" style="max-width:260px">What matters most<select data-lf="focus">${Object.entries(FOCI).map(([k, v]) => `<option value="${k}" ${l.focus === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    ${guideHtml(l)}
     <hr class="sep"><b class="small">Counts</b>
     ${l.counters.map(c => `<div class="ctr" data-cid="${c.id}">
       <label class="f nm">Name<input type="text" data-cf="name" value="${esc(c.name)}" maxlength="50"></label>
@@ -1914,11 +2135,12 @@ function wireSettings(el){
   el.querySelectorAll('details.ed').forEach(d => d.addEventListener('toggle', () => { if(d.open) openLang = d.dataset.lid; else if(openLang === d.dataset.lid) openLang = null; }));
   el.querySelectorAll('details.ed').forEach(d => {
     const l = langById(d.dataset.lid);
-    d.querySelectorAll('[data-lf]').forEach(i => i.addEventListener(i.type === 'color' || i.type === 'date' ? 'change' : 'input', () => {
+    d.querySelectorAll('[data-lf]').forEach(i => i.addEventListener(i.type === 'color' || i.type === 'date' || i.tagName === 'SELECT' ? 'change' : 'input', () => {
       const f = i.dataset.lf, v = i.value;
       if(f === 'goalLabel' || f === 'goalDate'){ l.goal = l.goal || {}; l.goal[f === 'goalLabel' ? 'label' : 'date'] = v.trim(); if(!l.goal.label && !l.goal.date) l.goal = null; }
       else l[f] = f === 'notes' ? v : v.trim();
       if(f === 'name' && !l.name) l.name = 'Language';
+      if(f === 'focus'){ save(); vSettings(); return; }
       save(); if(f === 'color' || f === 'flag' || f === 'name' || f === 'goalDate') renderCountdowns();
     }));
     d.querySelectorAll('.ctr').forEach(row => {
@@ -1969,6 +2191,7 @@ function wireSettings(el){
   $('pDaily').oninput = e => { P.dailyMin = Math.max(0, Math.round(num(e.target.value))); save(); };
   $('pWeekly').oninput = e => { P.weeklyGoal = Math.max(0, Math.round(num(e.target.value))); save(); };
   $('aiPick').onchange = e => { S.ai = e.target.value; save(); vSettings(); };
+  wireModeCard(el);
   $('pQuiz').onchange = e => { P.quizDay = +e.target.value; save(); vSettings(); };
   $('bkDown').onclick = downloadBackup;
   $('bkRestore').onclick = () => $('bkFile').click();
@@ -2296,6 +2519,9 @@ function checkinPrompt(){
     'Use these rules of thumb: retention around 85–90% is healthy; if reviews stay short all week, add a few new cards a day; if reviews are piling up or I missed 3+ days, pause new cards until I catch up.', '',
     'Study time: ' + cur.t + ' min over ' + cur.n + ' days this week (last week ' + last.t + ' min over ' + last.n + ' days). Weekly goal: ' + num(S.plan.weeklyGoal) + ' min. Daily minimum: ' + num(S.plan.dailyMin) + ' min.'];
   const plan = S.plan.week.map((p, i) => p ? DOW[i].slice(0, 3) + ': ' + p : '').filter(Boolean);
+  L.push('Study mode: ' + MODES[S.plan.mode].n + ' (week ' + modeWeeks() + '). ' + MODES[S.plan.mode].how + (S.plan.cards ? ' Flashcard settings: ' + S.plan.cards : ''));
+  const lc = S.plan.checks[S.plan.checks.length - 1];
+  if(lc) L.push('My last burnout check-in (1 = not at all, 5 = very much): drained ' + lc.ex + ', felt pointless ' + lc.cy + ', not improving ' + lc.ef + '. If any is 4+, suggest a lighter week rather than more work.');
   if(plan.length) L.push('My weekly plan: ' + plan.join(' | '));
   S.langs.forEach(l => {
     L.push('', l.name + (l.goal && l.goal.date ? ' (goal: ' + (l.goal.label || 'goal') + ' on ' + longD(parseYmd(l.goal.date)) + ')' : '') + ':');
