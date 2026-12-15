@@ -374,7 +374,7 @@
 <body>
 <div id="nojs" style="max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:40px auto;padding:22px 24px;border:1px solid #E4E7EC;border-radius:16px;background:#fff;color:#101828;font:15px/1.6 system-ui,-apple-system,sans-serif">
   <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em">A Better Language Tracker</h1>
-  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-12-14 mk2 · by SeanwithanAI</p>
+  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-12-14 mk3 · by SeanwithanAI</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Language-Tracker/">seanwithanai.github.io/A-Better-Language-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -386,7 +386,7 @@
   <header>
     <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A Better Language Tracker logo"><defs><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6FD9"/><stop offset="1" stop-color="#2c4a8a"/></linearGradient><linearGradient id="lgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lbg)"/><rect width="64" height="64" rx="15" fill="url(#lgl)"/><path d="M12 14h24a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-7 6v-6h-5a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill="#fff"/><path d="M30 29h22a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-4v6l-7-6H30a5 5 0 0 1-5-5V34a5 5 0 0 1 5-5z" fill="#c8442b"/><text x="24" y="32" font-size="15" font-weight="800" text-anchor="middle" fill="#2c4a8a" font-family="system-ui,sans-serif">A</text><text x="41" y="46" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Hiragino Sans','Noto Sans JP',system-ui,sans-serif">あ</text><circle cx="52" cy="13" r="5" fill="#fff"/><path d="M49.6 13l1.7 1.7 3.2-3.4" stroke="#2f7d4f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="bname">A Better Language Tracker<small>Study Log &amp; Weekly Quizzes</small><small class="by">by SeanwithanAI</small></span>
-      <span class="ver" id="appVer">2026-12-14 mk2</span></div>
+      <span class="ver" id="appVer">2026-12-14 mk3</span></div>
     <div class="headright">
       <span class="syncwrap"><span class="sync" id="sync" role="status">Loading…</span>
       <button type="button" class="nudge" id="nudge" hidden></button></span>
@@ -491,7 +491,7 @@ async function downloadBundle(o){
 }
 
 /* ================================================================ app */
-const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-12-14 mk2', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-12-14 mk3', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Language-Tracker
 const KEY = 'langtracker-v1', THEME_KEY = 'langtracker-theme';
 const DAY = 864e5, BK_DAYS = 7;
@@ -835,10 +835,12 @@ function modeTodayHtml(){
     ${due ? `<div class="ck"><b class="small">Weekly check-in · 1 = not at all, 5 = very much</b>${CKQ.map(([k, q]) => `<div class="ckq"><span class="small">${q}</span><div class="seg" role="group" aria-label="${esc(q)}">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-ck="${k}" data-v="${n}" aria-pressed="${ckDraft[k] === n}">${n}</button>`).join('')}</div></div>`).join('')}
       <div class="row"><button class="btn pri sm" id="ckSave" ${CKQ.every(([k]) => ckDraft[k]) ? '' : 'disabled'}>Save check-in</button><span class="note">Last week: ${a.d1 == null ? '—' : Math.round(100 * a.d1) + '% of your plan'}</span></div></div>` : ''}
     ${sugg}
+    ${lifeStale() ? `<div class="focus" style="margin-top:10px">Your Life Tracker still has your old study times. <button class="btn sm" id="lifeDlT" style="margin-left:6px">Download for Life Tracker</button></div>` : ''}
     <div class="row" style="margin-top:10px"><button class="btn sm" data-go="settings" data-mplan="1">Change mode or plan</button></div></div>`;
 }
 function wireModeToday(el){
   el.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { ckDraft[b.dataset.ck] = +b.dataset.v; vToday(); });
+  if($('lifeDlT')) $('lifeDlT').onclick = () => { lifeDownload(); vToday(); };
   const s = $('ckSave'); if(s) s.onclick = () => { S.plan.checks.push({week:weekId(today()), at:Date.now(), mode:S.plan.mode, ex:ckDraft.ex, cy:ckDraft.cy, ef:ckDraft.ef}); S.plan.checks = S.plan.checks.slice(-52); ckDraft = {}; save(); toast('Check-in saved'); vToday(); };
   el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setMode(b.dataset.mode); toast('Switched to ' + MODES[b.dataset.mode].n); render(); });
   el.querySelectorAll('[data-mplan]').forEach(b => b.addEventListener('click', () => setTimeout(() => { const c = $('modeCard'); if(c) c.scrollIntoView({block:'start'}); }, 30)));
@@ -878,6 +880,7 @@ function guessKind(n){ n = String(n || '');
 /* ---- data ---- */
 function blank(){
   return {v:1, langs:[], acts:DEFAULT_ACTS.map(([name, lang]) => ({id:uid(), name, lang, kind:guessKind(name)})), days:{},
+    life:{on:false, sig:'', at:0, dl:'', err:''},
     plan:{week:['', '', '', '', '', '', ''], dailyMin:15, weeklyGoal:300, quizDay:6, minimum:'', cards:'', mode:'normal', modeSince:null, modes:{}, modeLog:[], checks:[], lastLight:null},
     words:{}, quiz:null, results:[], quizzes:[], studyPlans:[], journal:[], flags:[], lastBackup:null, backupSnooze:null, anki:blankAnki()};
 }
@@ -903,6 +906,7 @@ function fix(o){
   if(!s.plan.modes || typeof s.plan.modes !== 'object') s.plan.modes = {};
   ['checks', 'modeLog'].forEach(k => { if(!Array.isArray(s.plan[k])) s.plan[k] = []; });
   s.langs.forEach(l => { if(!FOCI[l.focus]) l.focus = 'bal'; });
+  if(!s.life || typeof s.life !== 'object') s.life = {on:false, sig:'', at:0, dl:'', err:''};
   s.words = s.words && typeof s.words === 'object' ? s.words : {};
   s.results = Array.isArray(s.results) ? s.results : [];
   s.anki = Object.assign(blankAnki(), s.anki && typeof s.anki === 'object' ? s.anki : {});
@@ -966,6 +970,7 @@ function save(){
 function writeNow(){
   saveTimer = null;
   if(!BIG.ready) return;                     // still loading the saved data: nothing new to save yet
+  setTimeout(shareLife, 0);                  // keep the Life Tracker's copy of the study plan current (PageVault)
   if(BIG.on){ BIG.set(KEY, JSON.stringify(S)).then(ok => { saveFailed = !ok; syncStatus(); }); return; }
   try{ localStorage.setItem(KEY, JSON.stringify(S)); saveFailed = false; }
   catch(e){ saveFailed = true; }
@@ -973,6 +978,73 @@ function writeNow(){
   if(PV) PV.flush().then(syncStatus, syncStatus);
 }
 window.addEventListener('pagehide', () => { if(saveTimer){ clearTimeout(saveTimer); writeNow(); } });
+/* ---- A Better Life Tracker: share this mode's timed study sessions, so your Life Tracker week follows your mode.
+   In PageVault it's shared automatically (PageStore.links); as a plain file, download it and import it there. ---- */
+const LIFE_LINK = 'study-plan';
+const hhmm24 = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+function to24(t){ const m = String(t).trim().match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?$/i); if(!m) return null;
+  let h = +m[1] % 12; if(/p/i.test(m[3])) h += 12; const mm = +(m[2] || 0); return h < 24 && mm < 60 ? h * 60 + mm : null; }
+// the plan's sessions that have a clock time and minutes, e.g. "6:15 PM Japanese: Anki (15 min) + reading (20 min) (35 min)"
+function planSessions(){
+  const out = [];
+  S.plan.week.forEach((txt, day) => String(txt || '').split(/\s+·\s+|\n+/).forEach(p => {
+    const m = p.trim().match(/^(\d{1,2}(?::\d{2})?\s*[ap]\.?\s*m\.?)\s+(.+)$/i); if(!m) return;
+    const st = to24(m[1]); if(st == null) return;
+    const rest = m[2], mins = [...rest.matchAll(/\((\d+)\s*min\)/gi)].map(x => +x[1]); if(!mins.length) return;
+    const tail = /\((\d+)\s*min\)\s*$/i.test(rest);
+    const total = mins.length === 1 ? mins[0] : tail ? mins[mins.length - 1] : mins.reduce((a, b) => a + b, 0);
+    if(total < 5 || total > 600) return;
+    const c = rest.match(/^([^:]{2,40}):\s+(.+)$/);
+    let title = (c ? c[1] : rest.replace(/\s*\(\d+\s*min\).*$/i, '')).trim();
+    const note = (c ? c[2] : '').replace(/\s*\(\d+\s*min\)\s*$/i, '').trim();
+    let lang = S.langs.find(l => title.toLowerCase().includes(l.name.toLowerCase()));
+    if(!lang && S.langs.length){ lang = S.langs[0]; title = lang.name + ': ' + title; }
+    out.push({day, start:hhmm24(st), end:hhmm24((st + total) % 1440), mins:total, title:title.slice(0, 80), note:note.slice(0, 200), lang:lang ? lang.name : '', color:lang ? lang.color : ''});
+  }));
+  return out;
+}
+function lifePlan(){ const M = MODES[S.plan.mode];
+  return {app:APP_NAME, kind:'study-plan', v:1, mode:S.plan.mode, modeName:M.n, modeIcon:M.ic, weeklyGoal:num(S.plan.weeklyGoal), sessions:planSessions()}; }
+const lifeSig = () => JSON.stringify(lifePlan());
+const canLink = () => !!(PV && PV.links);
+let lifeBusy = false;
+function shareLife(force){
+  const L = S.life; if(!L || !L.on || !canLink() || lifeBusy) return;
+  const sig = lifeSig(); if(!force && sig === L.sig) return;
+  lifeBusy = true;
+  PV.links.put(LIFE_LINK, JSON.stringify(Object.assign(JSON.parse(sig), {updated:Date.now()})))
+    .then(r => { L.sig = sig; L.at = (r && r.updated ? r.updated * 1000 : Date.now()); L.err = ''; save(); }, e => { L.err = e.message || 'Couldn’t reach your server'; })
+    .then(() => { lifeBusy = false; if(view === 'settings' && $('lifeStat')) $('lifeStat').innerHTML = lifeStatus(); });
+}
+function lifeDownload(){
+  const sig = lifeSig(), body = JSON.stringify(Object.assign(JSON.parse(sig), {updated:Date.now()}), null, 1);
+  saveBlob(new Blob([body], {type:'application/json'}), 'Study-plan-for-Life-Tracker-' + todayStr() + '.json');
+  S.life.dl = sig; save(); toast('Downloaded. Import it in your Life Tracker’s Settings');
+}
+const lifeStale = () => S.life && S.life.on && !canLink() && S.life.dl !== lifeSig();
+function lifeStatus(){
+  const L = S.life, ss = planSessions(), tot = ss.reduce((t, s) => t + s.mins, 0);
+  const sum = `${esc(MODES[S.plan.mode].ic + ' ' + MODES[S.plan.mode].n)}: ${ss.length} timed session${ss.length === 1 ? '' : 's'}, ${tot >= 60 ? Math.floor(tot / 60) + ' h ' + (tot % 60 ? tot % 60 + ' min' : '') : tot + ' min'} a week`;
+  if(!L.on) return `<span class="note">Off. ${sum}.</span>`;
+  if(canLink()) return L.err ? `<span class="err">${esc(L.err)}</span>` : `<span class="note">${L.at && L.sig === lifeSig() ? '✓ Shared ' + esc(new Date(L.at).toLocaleString(undefined, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})) : 'Sharing…'} · ${sum}</span>`;
+  return `<span class="note">${lifeStale() ? 'Your Life Tracker doesn’t have this plan yet. ' : '✓ Downloaded. '}${sum}</span>`;
+}
+function lifeCardHtml(){
+  const L = S.life, ss = planSessions();
+  return `<div class="card" id="lifeCard"><h2>A Better Life Tracker</h2>
+    <p class="hint">Puts this mode’s study sessions in your Life Tracker week, so switching modes here changes your study time there. Only lines with a clock time and minutes are sent, like “6:15 PM Japanese: Anki (15 min)”.</p>
+    <label class="check" style="max-width:none"><input type="checkbox" id="lifeOn" ${L.on ? 'checked' : ''}>Keep my Life Tracker’s study time in step with this plan</label>
+    <p id="lifeStat" style="margin:8px 0 0">${lifeStatus()}</p>
+    ${PV && !PV.links ? '<p class="note" style="margin:6px 0 0">Update PageVault to share automatically. Until then, download the plan and import it in your Life Tracker.</p>' : ''}
+    <div class="row" style="margin-top:10px">${canLink() ? '<button class="btn sm" id="lifeNow">Share now</button>' : '<button class="btn sm" id="lifeDl">Download for Life Tracker</button>'}</div>
+    ${ss.length ? `<details class="gdl"><summary>What gets sent (${ss.length})</summary><div class="note" style="margin-top:6px">${ss.map(s => `${DOW[s.day].slice(0, 3)} ${esc(s.start)}–${esc(s.end)} · ${esc(s.title)}`).join('<br>')}</div></details>` : '<p class="note">No timed sessions in this mode’s plan yet.</p>'}
+    <p class="note" style="margin-top:8px">${canLink() ? 'In your Life Tracker (in PageVault), turn on Settings → Study plan → Follow A Better Language Tracker.' : 'In your Life Tracker, open Settings → Study plan → Import and pick the downloaded file. Download again after you switch modes or change the plan.'}</p></div>`;
+}
+function wireLifeCard(){
+  $('lifeOn').onchange = e => { S.life.on = e.target.checked; save(); if(S.life.on) shareLife(true); vSettings(); };
+  if($('lifeNow')) $('lifeNow').onclick = () => shareLife(true);
+  if($('lifeDl')) $('lifeDl').onclick = () => { lifeDownload(); vSettings(); };
+}
 const langById = id => S.langs.find(l => l.id === id);
 const actById = id => S.acts.find(a => a.id === id);
 const wordsOf = id => (S.words[id] = Array.isArray(S.words[id]) ? S.words[id] : []);
@@ -2212,6 +2284,7 @@ function vSettings(){
       <div class="row" style="margin-top:8px"><button class="btn sm" id="addAct">+ Add activity</button></div>
     </div>
     ${modeCardHtml()}
+    ${lifeCardHtml()}
     <div class="card"><h2>Weekly plan & goals <span class="note">· ${esc(MODES[P.mode].ic + ' ' + MODES[P.mode].n)} mode</span></h2>
       <p class="hint">What you plan to do each day in this mode. Today’s plan shows on the Today tab. Switching modes swaps in that mode’s plan and keeps this one for later.</p>
       ${DOW.map((d, i) => `<label class="f" style="margin:6px 0">${d}${i === P.quizDay ? ' <span class="note">· quiz day</span>' : ''}<input type="text" data-pw="${i}" value="${esc(P.week[i] || '')}" maxlength="200" placeholder="e.g. Flashcards + 1 grammar lesson"></label>`).join('')}
@@ -2336,6 +2409,7 @@ function wireSettings(el){
   $('pWeekly').oninput = e => { P.weeklyGoal = Math.max(0, Math.round(num(e.target.value))); save(); };
   $('aiPick').onchange = e => { S.ai = e.target.value; save(); vSettings(); };
   wireModeCard(el);
+  wireLifeCard();
   $('pQuiz').onchange = e => { P.quizDay = +e.target.value; save(); vSettings(); };
   $('bkDown').onclick = downloadBackup;
   $('bkRestore').onclick = () => $('bkFile').click();
