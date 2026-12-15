@@ -323,12 +323,58 @@
   .toast{border-radius:14px}
   @media print{nav.tabs,.moresheet{display:none!important}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* ---- 2026-12-14 refresh: a calmer header on phones, borderless rows, softer progress bars ---- */
+  :root{--r-card:22px}
+  header{margin-bottom:10px}
+  @media (max-width:560px){
+    .brand{font-size:16.5px;gap:10px;flex:1 1 auto} .brand .logo{width:36px;height:36px} .brand .bname{flex:1 1 auto} .brand .bname>span:first-child,.brand .bname{white-space:nowrap} .brand .bname small.by{display:none} .brand .ver{margin-top:2px;font-size:10px}
+    .sync{font-size:12px} .nudge{font-size:11px}
+    .headright{gap:8px} .seg button{padding:4px 10px;font-size:12px}
+  }
+  @media (max-width:390px){ .brand .bname,.brand .bname>span:first-child{white-space:normal} }
+  .card h2{font-size:17px}
+  .card .hint{line-height:1.55}
+  .lnote{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  .lnote.open{display:block}
+  .lnote:not(.open)::after{content:""}
+  .rank-row{border:0;background:var(--surface-2);border-radius:var(--r-row);padding:10px 12px}
+  .check{border:0;border-radius:var(--r-row);padding:10px 12px;transition:background .15s}
+  .check:has(input:checked){background:var(--accent-soft)}
+  .wordlist{border:0;border-radius:var(--r-row);background:var(--surface-2)}
+  .wrow{background:transparent}
+  details.ed{border:0;border-radius:var(--r-row)}
+  .langtabs button{border:0}
+  .langtabs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+  .focus{border-left:0;border-radius:var(--r-row);background:color-mix(in srgb,var(--shu) 9%,var(--surface-2));padding:10px 14px}
+  .quizday{border:0;background:color-mix(in srgb,var(--shu) 9%,var(--surface))}
+  .track{height:8px;background:var(--line-soft)}
+  .mark{width:2px;top:-3px;bottom:-3px;background:var(--ink-soft);opacity:.55}
+  .bar{margin:12px 0}
+  .bar .top{font-weight:600}
+  .dot{border:0;background:var(--surface-2)}
+  .dot.today{outline-offset:3px}
+  .tile.streak{background:color-mix(in srgb,var(--shu) 10%,var(--surface-2))}
+  .modes button{border:0;background:var(--surface-2);border-radius:var(--r-row)}
+  .modes button[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+  .mcards{background:var(--surface-2);border-radius:var(--r-row);padding:10px 12px}
+  .ck{border-top-color:var(--line-soft)}
+  .ckq{padding:6px 0}
+  .revd{border:0;background:var(--surface-2)}
+  .rvr{border-top-color:var(--line-soft)} .rvc>div{background:var(--surface)}
+  .spl span{border-radius:999px}
+  .lchip{white-space:nowrap}
+  .minrow{margin:8px 0}
+  .pill{padding:3px 9px}
+  .q{border:0;border-radius:var(--r-row)}
+  .choice{border-color:var(--line-soft);border-radius:var(--r-ctl)}
+  hr.sep{border-top-color:var(--line-soft);margin:8px 0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="nojs" style="max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:40px auto;padding:22px 24px;border:1px solid #E4E7EC;border-radius:16px;background:#fff;color:#101828;font:15px/1.6 system-ui,-apple-system,sans-serif">
   <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em">A Better Language Tracker</h1>
-  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-12-14 mk1 · by SeanwithanAI</p>
+  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-12-14 mk2 · by SeanwithanAI</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Language-Tracker/">seanwithanai.github.io/A-Better-Language-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -340,7 +386,7 @@
   <header>
     <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A Better Language Tracker logo"><defs><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6FD9"/><stop offset="1" stop-color="#2c4a8a"/></linearGradient><linearGradient id="lgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lbg)"/><rect width="64" height="64" rx="15" fill="url(#lgl)"/><path d="M12 14h24a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-7 6v-6h-5a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill="#fff"/><path d="M30 29h22a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-4v6l-7-6H30a5 5 0 0 1-5-5V34a5 5 0 0 1 5-5z" fill="#c8442b"/><text x="24" y="32" font-size="15" font-weight="800" text-anchor="middle" fill="#2c4a8a" font-family="system-ui,sans-serif">A</text><text x="41" y="46" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Hiragino Sans','Noto Sans JP',system-ui,sans-serif">あ</text><circle cx="52" cy="13" r="5" fill="#fff"/><path d="M49.6 13l1.7 1.7 3.2-3.4" stroke="#2f7d4f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="bname">A Better Language Tracker<small>Study Log &amp; Weekly Quizzes</small><small class="by">by SeanwithanAI</small></span>
-      <span class="ver" id="appVer">2026-12-14 mk1</span></div>
+      <span class="ver" id="appVer">2026-12-14 mk2</span></div>
     <div class="headright">
       <span class="syncwrap"><span class="sync" id="sync" role="status">Loading…</span>
       <button type="button" class="nudge" id="nudge" hidden></button></span>
@@ -445,7 +491,7 @@ async function downloadBundle(o){
 }
 
 /* ================================================================ app */
-const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-12-14 mk1', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-12-14 mk2', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Language-Tracker
 const KEY = 'langtracker-v1', THEME_KEY = 'langtracker-theme';
 const DAY = 864e5, BK_DAYS = 7;
@@ -785,7 +831,7 @@ function modeTodayHtml(){
     : a.light ? `<div class="focus" style="margin-top:10px">It’s been 8+ weeks without a light week. Plan one before a busy stretch: one week of <b>Running low</b>, then back to Steady.</div>` : '';
   return `<div class="card"><div class="langhead"><h2>${M.ic} Study mode: ${esc(M.n)}</h2><span class="note">Week ${modeWeeks()} · since ${short(parseYmd(P.modeSince || todayStr()))}</span></div>
     <p class="hint" style="margin:0">${esc(M.how)}</p>
-    ${P.cards ? `<p class="note" style="margin:6px 0 0"><b>Flashcards:</b> ${esc(P.cards)}</p>` : ''}
+    ${P.cards ? `<p class="note mcards" style="margin:8px 0 0"><b>Flashcards:</b> ${esc(P.cards)}</p>` : ''}
     ${due ? `<div class="ck"><b class="small">Weekly check-in · 1 = not at all, 5 = very much</b>${CKQ.map(([k, q]) => `<div class="ckq"><span class="small">${q}</span><div class="seg" role="group" aria-label="${esc(q)}">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-ck="${k}" data-v="${n}" aria-pressed="${ckDraft[k] === n}">${n}</button>`).join('')}</div></div>`).join('')}
       <div class="row"><button class="btn pri sm" id="ckSave" ${CKQ.every(([k]) => ckDraft[k]) ? '' : 'disabled'}>Save check-in</button><span class="note">Last week: ${a.d1 == null ? '—' : Math.round(100 * a.d1) + '% of your plan'}</span></div></div>` : ''}
     ${sugg}
@@ -1148,7 +1194,7 @@ function vToday(){
     </div>
     ${S.langs.map(l => `<div class="card"><div class="langhead"><h2><span class="flag">${esc(l.flag)}</span>${esc(l.name)}${l.native && l.native !== l.name ? ` <span class="muted" style="font-weight:600">${esc(l.native)}</span>` : ''}</h2>
       ${l.goal && l.goal.date ? `<span class="lchip" style="--c:${esc(l.color)}">${esc(l.goal.label || 'Goal')} · ${longD(parseYmd(l.goal.date))}</span>` : ''}</div>
-      ${l.notes ? `<p class="hint" style="margin:4px 0 0">${esc(l.notes)}</p>` : ''}
+      ${l.notes ? `<p class="hint lnote" style="margin:4px 0 0" tabindex="0" role="button" aria-expanded="false" title="Show all" onclick="this.classList.toggle('open');this.setAttribute('aria-expanded',this.classList.contains('open'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">${esc(l.notes)}</p>` : ''}
       ${l.counters.map(c => counterBar(l, c)).join('') || '<p class="empty">No counts yet. Add some in Settings.</p>'}
       <div class="row" style="margin-top:6px"><button class="btn sm" data-go="log" data-counts="1">Update counts</button></div></div>`).join('')}
     <div class="card chart"><div class="langhead"><h2>Study time, last 8 weeks</h2><button class="linkish small" data-go="history">Time by activity →</button></div><div id="chart"></div></div>`;
@@ -1185,7 +1231,7 @@ function chartSvg(mon){
     const x = L + i * bw + bw * 0.18, bwid = bw * 0.64; let y = H - B;
     const ids = Object.keys(w.per).sort((a, b) => S.langs.findIndex(l => l.id === a) - S.langs.findIndex(l => l.id === b));
     for(const lid of ids){ const hgt = (H - B - T) * w.per[lid] / top; y -= hgt; const l = langById(lid);
-      s += `<rect x="${x}" y="${y}" width="${bwid}" height="${Math.max(0, hgt)}" fill="${l ? esc(l.color) : 'var(--ink-soft)'}" opacity="${i === weeks.length - 1 ? 1 : .8}"><title>${esc(l ? l.name : 'Other')}: ${w.per[lid]} min</title></rect>`; }
+      s += `<rect x="${x}" y="${y}" width="${bwid}" height="${Math.max(0, hgt)}" rx="${Math.min(4, bwid / 4)}" fill="${l ? esc(l.color) : 'var(--ink-soft)'}" opacity="${i === weeks.length - 1 ? 1 : .8}"><title>${esc(l ? l.name : 'Other')}: ${w.per[lid]} min</title></rect>`; }
     if(w.total) s += `<text x="${x + bwid / 2}" y="${y - 4}" text-anchor="middle" font-size="14" fill="var(--ink)">${w.total}</text>`;
     s += `<text x="${x + bwid / 2}" y="${H - 10}" text-anchor="middle" font-size="13" fill="var(--ink-soft)">${short(w.m)}</text>`;
   });

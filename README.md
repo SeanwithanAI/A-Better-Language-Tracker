@@ -6,7 +6,7 @@
 
 **Study Log & Weekly Quizzes: track every language you're learning, sync with Anki, get quizzed on what you actually studied, and keep a journal with corrections**
 
-![Version](https://img.shields.io/badge/version-2026--12--14%20mk1-2C4A8A)
+![Version](https://img.shields.io/badge/version-2026--12--14%20mk2-2C4A8A)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-C8442B)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -133,7 +133,7 @@ The tracker never changes anything in Anki except the optional `tracker::forgett
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-Language-Tracker-2026-12-14-mk1.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
+Only the newest release is kept in the repo: `A-Better-Language-Tracker-2026-12-14-mk2.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -143,6 +143,7 @@ Every release so far, newest first. Older releases are listed for reference; onl
 
 | Version | Notes |
 |---|---|
+| **2026-12-14 mk2** | **A cleaner, more modern look.** A tidier header on phones, with the title on one line. Rows, checklists, word lists and the skill ranking lose their outlines for soft filled rows; picked items and the active study mode highlight in your accent color. Progress bars are thicker and softer, chart bars have rounded tops, and long language notes fold to three lines (tap to see all). |
 | **2026-12-14 mk1** | **Revise your plan with AI, and smarter starting plans.** A new **Revise this plan** button sends your mode, plan, available time, logged minutes, check-ins and pace guides to your AI chat. Paste the reply to compare it with your plan day by day before using it. Suggested plans for each mode are now built from your available time (weekday and weekend minutes, usual times, a rest day), each language's time split and focus, and every language you study, not just the first. |
 | **2026-12-14** | **Study modes and burnout check-ins.** Pick a plan for where you are: Getting back in, Steady, Running low or Burned out. Each mode keeps its own weekly plan, goals, minimum and flashcard settings. A weekly 1–5 check-in plus how much of your plan you did suggests when to switch, and when to plan a light week. Every preset language has a pace guide: hours to travel level and simple reading, a weekly time split, new cards per day, its burnout trap and what to cut first, a 10-minute minimum day and free resources. Choose a focus per language (conversation, reading or both). There's also a workload check for new cards per day, and the streak now survives a single missed day. Your AI check-in request includes your mode and check-in. |
 | **2026-11-30** | **A fresher look.** The tabs have icons and sit in one row on a computer. On phones they move to a bar at the bottom, within thumb reach: Today, Log, Quiz and Journal, with Words, Anki, History and Settings under **More**. Today's plan reads as a timeline: each step gets its own row with its time, its length, and the parts of the session listed underneath. Softer cards, buttons and fields, panels that slide up on phones, and slightly larger, cleaner type, matching A Better Life Tracker. Nothing about how the app works or your data changes. |
