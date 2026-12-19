@@ -51,7 +51,7 @@ A Better Language Tracker keeps your study log, goals, word lists and weekly qui
   - ⚡ practice them in a quick quiz;
   - 🏷️ tag them in Anki to review just those in a filtered deck;
   - ✓ mark one as got it (it comes back if you forget it again).
-- **Weekly quiz, written by an AI chat from what you've learned.** Works with a free Claude, ChatGPT or Gemini account, or any AI chat you paste into (pick it in **Settings → AI chat**):
+- **Weekly quiz, written by an AI chat from what you've learned.** Works with a free ChatGPT, Gemini, Copilot or Hermes account, or any AI chat you paste into (pick it in **Settings → AI chat**):
   1. The tracker sends the AI a sample of the cards you've learned, each with an ID like `D1-13kw`, plus how you did on last week's quiz. Each quiz builds on the last one: about a third of the questions go back over cards you missed or keep forgetting, a few re-check cards you got right last time in a harder situation, and the rest cover new and other learned cards.
   2. The AI builds every question from those cards in new, everyday situations (ordering food, asking directions, a text from a friend), and tags each question with the cards it tests. It's told to write only natural sentences a native speaker would really say, and never to force a word into a sentence where people wouldn't use it.
   3. Paste the reply back. The tracker checks every question against your cards and leaves out any that use cards you haven't learned.
@@ -134,7 +134,7 @@ The tracker never changes anything in Anki except the optional `tracker::forgett
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-Language-Tracker-2026-12-14-mk3.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
+Only the newest release is kept in the repo: `A-Better-Language-Tracker-2026-12-19.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -144,6 +144,7 @@ Every release so far, newest first. Older releases are listed for reference; onl
 
 | Version | Notes |
 |---|---|
+| **2026-12-19** | **Pick any AI chat, with none chosen for you.** The tracker no longer falls back to one AI chat: until you pick one in **Settings → AI chat**, every request is copied for you to paste wherever you like. New choices: **Hermes** (opens Nous Chat, or the address of your own Hermes if you add one) and **Copilot**, and **Another AI chat** can now take a web address so it opens for you too. |
 | **2026-12-14 mk3** | **Works with A Better Life Tracker.** A new **A Better Life Tracker** card in Settings shares your current mode's timed study sessions so your Life Tracker week follows your study mode. In PageVault (2026-12-14 or newer) it updates automatically whenever you switch modes or change the plan; as plain files, **Download for Life Tracker** and import it there. The Today tab reminds you when the Life Tracker still has your old study times. |
 | **2026-12-14 mk2** | **A cleaner, more modern look.** A tidier header on phones, with the title on one line. Rows, checklists, word lists and the skill ranking lose their outlines for soft filled rows; picked items and the active study mode highlight in your accent color. Progress bars are thicker and softer, chart bars have rounded tops, and long language notes fold to three lines (tap to see all). |
 | **2026-12-14 mk1** | **Revise your plan with AI, and smarter starting plans.** A new **Revise this plan** button sends your mode, plan, available time, logged minutes, check-ins and pace guides to your AI chat. Paste the reply to compare it with your plan day by day before using it. Suggested plans for each mode are now built from your available time (weekday and weekend minutes, usual times, a rest day), each language's time split and focus, and every language you study, not just the first. |

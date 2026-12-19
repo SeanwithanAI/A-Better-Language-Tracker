@@ -374,7 +374,7 @@
 <body>
 <div id="nojs" style="max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:40px auto;padding:22px 24px;border:1px solid #E4E7EC;border-radius:16px;background:#fff;color:#101828;font:15px/1.6 system-ui,-apple-system,sans-serif">
   <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em">A Better Language Tracker</h1>
-  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-12-14 mk3 · by SeanwithanAI</p>
+  <p style="margin:0 0 14px;color:#667085;font-weight:600">Study Log &amp; Weekly Quizzes · Version 2026-12-19 · by SeanwithanAI</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Language-Tracker/">seanwithanai.github.io/A-Better-Language-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -386,7 +386,7 @@
   <header>
     <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A Better Language Tracker logo"><defs><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6FD9"/><stop offset="1" stop-color="#2c4a8a"/></linearGradient><linearGradient id="lgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lbg)"/><rect width="64" height="64" rx="15" fill="url(#lgl)"/><path d="M12 14h24a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-7 6v-6h-5a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill="#fff"/><path d="M30 29h22a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-4v6l-7-6H30a5 5 0 0 1-5-5V34a5 5 0 0 1 5-5z" fill="#c8442b"/><text x="24" y="32" font-size="15" font-weight="800" text-anchor="middle" fill="#2c4a8a" font-family="system-ui,sans-serif">A</text><text x="41" y="46" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Hiragino Sans','Noto Sans JP',system-ui,sans-serif">あ</text><circle cx="52" cy="13" r="5" fill="#fff"/><path d="M49.6 13l1.7 1.7 3.2-3.4" stroke="#2f7d4f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="bname">A Better Language Tracker<small>Study Log &amp; Weekly Quizzes</small><small class="by">by SeanwithanAI</small></span>
-      <span class="ver" id="appVer">2026-12-14 mk3</span></div>
+      <span class="ver" id="appVer">2026-12-19</span></div>
     <div class="headright">
       <span class="syncwrap"><span class="sync" id="sync" role="status">Loading…</span>
       <button type="button" class="nudge" id="nudge" hidden></button></span>
@@ -491,7 +491,7 @@ async function downloadBundle(o){
 }
 
 /* ================================================================ app */
-const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-12-14 mk3', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Language Tracker', APP_VERSION = '2026-12-19', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Language-Tracker
 const KEY = 'langtracker-v1', THEME_KEY = 'langtracker-theme';
 const DAY = 864e5, BK_DAYS = 7;
@@ -2297,7 +2297,9 @@ function vSettings(){
     </div>
     <div class="card"><h2>AI chat</h2>
       <p class="hint">Weekly quizzes, check-ins and memory help are written by an AI chat you already use (a free account works). The tracker opens it with the request filled in, or copies the request for you to paste.</p>
-      <label class="f">Send requests to<select id="aiPick">${Object.entries(AIS).map(([k, a]) => `<option value="${k}" ${AI() === a ? 'selected' : ''}>${k === 'other' ? 'Another AI chat (copy and paste)' : esc(a.n)}</option>`).join('')}</select></label>
+      <label class="f">Send requests to<select id="aiPick">${AIS[S.ai] ? '' : '<option value="" selected>Not chosen: copy and paste</option>'}${Object.entries(AIS).map(([k, a]) => `<option value="${k}" ${S.ai === k ? 'selected' : ''}>${k === 'other' ? 'Another AI chat' : k === 'hermes' ? 'Hermes (Nous Chat or your own)' : esc(a.n)}</option>`).join('')}</select></label>
+      ${S.ai === 'hermes' ? `<label class="f">Hermes web address (optional)<input type="text" id="aiHermesUrl" value="${esc(S.aiHermesUrl || '')}" placeholder="https://chat.nousresearch.com/" autocomplete="off"></label><p class="note" style="margin:4px 0 0">Leave it empty for Nous Chat, or paste the address of your own Hermes (for example its dashboard on your server). The request is copied for you to paste.</p>` : ''}
+      ${S.ai === 'other' ? `<label class="f">Its web address (optional)<input type="text" id="aiOtherUrl" value="${esc(S.aiOtherUrl || '')}" placeholder="https://…" autocomplete="off"></label><p class="note" style="margin:4px 0 0">With an address, the tracker opens it after copying the request.</p>` : ''}
     </div>
     <div class="card"><h2>Your data</h2>
       <p class="hint">${PV ? 'Saved on your PageVault server, separately for each person. A download here is an extra copy.' : 'Saved only in this browser. Download a backup now and then, or keep the app and your data together with the zip.'}</p>
@@ -2407,7 +2409,9 @@ function wireSettings(el){
   $('pMin').oninput = e => { P.minimum = e.target.value; save(); };
   $('pDaily').oninput = e => { P.dailyMin = Math.max(0, Math.round(num(e.target.value))); save(); };
   $('pWeekly').oninput = e => { P.weeklyGoal = Math.max(0, Math.round(num(e.target.value))); save(); };
-  $('aiPick').onchange = e => { S.ai = e.target.value; save(); vSettings(); };
+  $('aiPick').onchange = e => { S.ai = e.target.value || undefined; save(); vSettings(); };
+  if($('aiHermesUrl')) $('aiHermesUrl').oninput = e => { S.aiHermesUrl = e.target.value.trim(); save(); };
+  if($('aiOtherUrl')) $('aiOtherUrl').oninput = e => { S.aiOtherUrl = e.target.value.trim(); save(); };
   wireModeCard(el);
   wireLifeCard();
   $('pQuiz').onchange = e => { P.quizDay = +e.target.value; save(); vSettings(); };
@@ -2766,14 +2770,21 @@ const AIS = {
   claude:{n:'Claude', q:'https://claude.ai/new?q=', home:'https://claude.ai/new'},
   chatgpt:{n:'ChatGPT', q:'https://chatgpt.com/?q=', home:'https://chatgpt.com/'},
   gemini:{n:'Gemini', q:null, home:'https://gemini.google.com/app'},
+  copilot:{n:'Copilot', q:null, home:'https://copilot.microsoft.com/'},
+  hermes:{n:'Hermes', q:null, home:'https://chat.nousresearch.com/'},
   other:{n:'your AI chat', q:null, home:null}
 };
-const AI = () => AIS[S.ai] || AIS.claude, AIN = () => AI().n;
+/* no AI chat is picked until you choose one: until then requests are copied for you to paste anywhere.
+   Hermes opens Nous Chat unless you give the address of your own Hermes (Settings → AI chat). */
+const AI = () => { const k = S.ai, a = AIS[k]; if(!a) return {n:'your AI chat', q:null, home:null, unset:true};
+  if(k === 'hermes') return Object.assign({}, a, {home: (S.aiHermesUrl || '').trim() || a.home});
+  if(k === 'other') return Object.assign({}, a, {home: (S.aiOtherUrl || '').trim() || null});
+  return a; }, AIN = () => AI().n;
 const AIB = () => AI().home ? 'Open ' + esc(AI().n) + ' ↗' : 'Copy for your AI chat';
 function openClaude(prompt){
   const A = AI(), url = A.q ? A.q + encodeURIComponent(prompt) : '';
   if(!url || url.length > 7000){
-    copyText(prompt, ok => toast(ok ? (A.home ? 'Request copied. Paste it into the new ' + A.n + ' chat.' : 'Request copied. Paste it into your AI chat.') : 'Couldn’t copy. Use Copy, then paste it into ' + A.n + '.'));
+    copyText(prompt, ok => toast(ok ? (A.home ? 'Request copied. Paste it into the new ' + A.n + ' chat.' : A.unset ? 'Request copied. Paste it into your AI chat (pick one in Settings → AI chat to open it for you).' : 'Request copied. Paste it into your AI chat.') : 'Couldn’t copy. Use Copy, then paste it into ' + A.n + '.'));
     if(!A.home) return;
   }
   const w = window.open(url && url.length <= 7000 ? url : A.home, '_blank');
